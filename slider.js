@@ -12,19 +12,28 @@
 
   function easeOut(t){ return 1 - Math.pow(1 - t, 3); }
 
+  // Video's spelen altijd door zodra ze gestart zijn: nooit pauzeren (ook niet bij hover,
+  // op de pijltjes of buiten beeld). Alleen starten als hij stilstaat; deze functie wordt
+  // elk animatieframe aangeroepen, dus geen load() hier (dat herstart het downloaden).
   function configureVideo(v, play){
+    if(!play || !v.paused) return;
     v.muted = true;
     v.defaultMuted = true;
     v.playsInline = true;
     v.loop = true;
-    if(play){
-      if(v.preload !== "auto") v.preload = "auto";
+    if(v.preload !== "auto") v.preload = "auto";
+    var p = v.play();
+    if(p && typeof p.catch === "function") p.catch(function(){});
+  }
+
+  // zodra de slider in de buurt komt: bufferen en meteen laten lopen
+  function warmVideo(v){
+    v.muted = true;
+    if(v.preload !== "auto"){
+      v.preload = "auto";
       if(v.readyState === 0){ try{ v.load(); }catch(_e){} }
-      var p = v.play();
-      if(p && typeof p.catch === "function") p.catch(function(){});
-    }else{
-      v.pause();
     }
+    configureVideo(v, true);
   }
 
   // laad alle foto's van een slider zodra hij in de buurt van het scherm komt
@@ -34,10 +43,8 @@
       entry.target.querySelectorAll("img[loading='lazy']").forEach(function(img){
         img.loading = "eager";
       });
-      // video's: alvast afmetingen ophalen zodat de breedte in de filmstrip klopt
-      entry.target.querySelectorAll("video[preload='none']").forEach(function(v){
-        v.preload = "metadata";
-      });
+      // video's: alvast volledig bufferen (klein), dan spelen ze direct als ze in beeld komen
+      entry.target.querySelectorAll("video").forEach(warmVideo);
       nearIO.unobserve(entry.target);
     });
   }, { rootMargin: "800px 0px" }) : null;
@@ -46,9 +53,10 @@
     entries.forEach(function(entry){
       var api = entry.target.__sliderApi;
       if(!api) return;
-      api.setInView(entry.isIntersecting && entry.intersectionRatio >= 0.6);
+      // auto-scroll pas als hij grotendeels in beeld is; video's spelen zodra er iets van zichtbaar is
+      api.setInView(entry.isIntersecting && entry.intersectionRatio >= 0.6, entry.isIntersecting);
     });
-  }, { threshold: [0, 0.6, 1] }) : null;
+  }, { threshold: [0, 0.01, 0.6, 1] }) : null;
 
   // galerij met alleen staande foto's/video's krijgt een hoger frame (.tall)
   function updateTall(frame, track){
@@ -85,8 +93,9 @@
       track.querySelectorAll("video").forEach(function(v){
         v.addEventListener("loadedmetadata", onSize, { once: true });
       });
-      frame.__sliderApi = { setInView: function(v){
-        frame.querySelectorAll("video").forEach(function(el){ configureVideo(el, v); });
+      frame.__sliderApi = { setInView: function(v, vis){
+        var show = (vis === undefined) ? v : vis;
+        frame.querySelectorAll("video").forEach(function(el){ configureVideo(el, show); });
       }, sync: function(){} };
       if(viewIO) viewIO.observe(frame);
       return;
@@ -98,7 +107,7 @@
     var offset = 0, setW = 0, frameW = 0;
     var dir = 0, isAuto = false, raf = null, lastT = 0;
     var tween = null;
-    var hovering = false, inView = false, dragging = false;
+    var hovering = false, inView = false, visible = false, dragging = false;
     var autoTimer = null;
 
     function measure(){
@@ -127,7 +136,7 @@
       vids.forEach(function(v){
         var host = v.closest(".slider-track > *") || v;
         var l = host.offsetLeft - offset, r = l + host.offsetWidth;
-        configureVideo(v, inView && r > 0 && l < frameW);
+        configureVideo(v, visible && r > 0 && l < frameW);
       });
     }
 
@@ -257,8 +266,9 @@
     }
 
     frame.__sliderApi = {
-      setInView: function(v){
+      setInView: function(v, vis){
         inView = v;
+        visible = (vis === undefined) ? v : vis;
         if(!v){ clearAuto(); stopMove(); }
         else scheduleAuto();
         syncVideos();
