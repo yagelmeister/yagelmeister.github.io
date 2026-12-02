@@ -582,3 +582,8 @@ button.tag.tag-btn:hover{
     transparent
   );
 }
+/* paginabeschrijving (intro-kaart) subtiel highlighten: net iets andere tint dan de andere kaarten */
+.card.intro,
+.card.intro:hover{
+  background: color-mix(in srgb, var(--card) 95%, var(--fg));
+}
