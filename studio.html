@@ -150,7 +150,7 @@
                     if(isVideo){
                       return (
                         '<video class="slide-video" ' +
-                        'muted loop playsinline preload="' + (shouldPrioritize ? 'metadata' : 'none') + '">' +
+                        'muted loop playsinline preload="none" poster="' + escapeHtml(p.replace(/\.mp4$/i, ".poster.webp")) + '">' +
                           '<source src="' + escapeHtml(p) + '" type="video/mp4">' +
                         '</video>'
                       );

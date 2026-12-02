@@ -12,28 +12,76 @@
 
   function easeOut(t){ return 1 - Math.pow(1 - t, 3); }
 
-  // Video's spelen altijd door zodra ze gestart zijn: nooit pauzeren (ook niet bij hover,
-  // op de pijltjes of buiten beeld). Alleen starten als hij stilstaat; deze functie wordt
-  // elk animatieframe aangeroepen, dus geen load() hier (dat herstart het downloaden).
+  // Video's spelen altijd door zodra ze klaar zijn: nooit pauzeren (ook niet bij hover,
+  // op de pijltjes of buiten beeld). Wordt elk animatieframe aangeroepen, dus licht houden.
+  // Speelt pas als de gedeelde download er is (data-ready), anders zou elke kopie
+  // zelf het bestand gaan downloaden.
   function configureVideo(v, play){
-    if(!play || !v.paused) return;
+    if(!play || !v.paused || v.dataset.ready !== "1") return;
     v.muted = true;
     v.defaultMuted = true;
     v.playsInline = true;
     v.loop = true;
-    if(v.preload !== "auto") v.preload = "auto";
     var p = v.play();
     if(p && typeof p.catch === "function") p.catch(function(){});
   }
 
-  // zodra de slider in de buurt komt: bufferen en meteen laten lopen
-  function warmVideo(v){
-    v.muted = true;
-    if(v.preload !== "auto"){
-      v.preload = "auto";
-      if(v.readyState === 0){ try{ v.load(); }catch(_e){} }
+  /* Elk videobestand wordt 1x gedownload (als blob) en gedeeld door alle kopieën in de
+     filmstrip. Downloads starten direct na het laden van de pagina, in paginavolgorde,
+     max. 3 tegelijk. Tot een video klaar is, toont hij zijn poster (eerste frame). */
+  var videoBlobs = {};   // url -> Promise<objectURL | null>
+  var videoQueue = [], videoActive = 0, VIDEO_PARALLEL = 3;
+
+  function videoSrc(v){
+    var s = v.querySelector("source");
+    return (s && s.getAttribute("src")) || v.getAttribute("src");
+  }
+
+  function pumpVideoQueue(){
+    while(videoActive < VIDEO_PARALLEL && videoQueue.length){
+      (function(job){
+        videoActive++;
+        fetch(job.url).then(function(r){
+          if(!r.ok) throw new Error(r.status);
+          return r.blob();
+        }).then(function(b){
+          job.resolve(URL.createObjectURL(b));
+        }).catch(function(){
+          job.resolve(null); // fallback: video laadt zijn eigen bron
+        }).then(function(){
+          videoActive--;
+          pumpVideoQueue();
+        });
+      })(videoQueue.shift());
     }
-    configureVideo(v, true);
+  }
+
+  function sharedVideo(url){
+    if(!videoBlobs[url]){
+      videoBlobs[url] = new Promise(function(resolve){
+        videoQueue.push({ url: url, resolve: resolve });
+      });
+      pumpVideoQueue();
+    }
+    return videoBlobs[url];
+  }
+
+  function prepareVideos(){
+    document.querySelectorAll(".slider-track video").forEach(function(v){
+      if(v.dataset.ready || v.dataset.pending) return;
+      var url = videoSrc(v);
+      if(!url) return;
+      v.dataset.pending = "1";
+      sharedVideo(url).then(function(blobUrl){
+        if(blobUrl){
+          v.src = blobUrl;          // src-attribuut gaat voor <source>
+        }else{
+          v.preload = "auto";
+        }
+        v.dataset.ready = "1";
+        configureVideo(v, true);
+      });
+    });
   }
 
   // laad alle foto's van een slider zodra hij in de buurt van het scherm komt
@@ -43,8 +91,6 @@
       entry.target.querySelectorAll("img[loading='lazy']").forEach(function(img){
         img.loading = "eager";
       });
-      // video's: alvast volledig bufferen (klein), dan spelen ze direct als ze in beeld komen
-      entry.target.querySelectorAll("video").forEach(warmVideo);
       nearIO.unobserve(entry.target);
     });
   }, { rootMargin: "800px 0px" }) : null;
@@ -282,6 +328,7 @@
 
   window.wireSliders = function(){
     document.querySelectorAll(".slider").forEach(wire);
+    prepareVideos();
   };
 
   // compat: pagina's roepen dit nog aan na het renderen

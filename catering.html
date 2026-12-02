@@ -54,7 +54,7 @@
                     if(isVideo){
                       return (
                         '<video class="slide-video" ' +
-                        'muted loop playsinline preload="' + (shouldPrioritize ? 'metadata' : 'none') + '">' +
+                        'muted loop playsinline preload="none" poster="' + escapeHtml(p.replace(/\.mp4$/i, ".poster.webp")) + '">' +
                           '<source src="' + escapeHtml(p) + '" type="video/mp4">' +
                         '</video>'
                       );
@@ -234,24 +234,15 @@
       },
       {
         title: { nl: "SHIBAURA HOUSE, TOKYO", en: "SHIBAURA HOUSE, TOKYO" },
-        desc:  { nl: "tijdens een voorleesavond, serveerde ik (samen met roel, liz en kas) zoete aardappel gnocchi met peterselie pesto", en: "during a book reading, i served (together with roel, liz en kas) sweet potato gnocchi with parsley pesto" },
+        desc:  { nl: "tijdens een voorleesavond, serveerde ik (samen met roel, liz en kas) zoete aardappel gnocchi met peterselie pesto\n\ntijdens een experimentele muziekavond, serveerde ik (samen met marie, sam en kas) gazpacho, huisgemaakte worstenbroodjes en sinaasappel met knoflook toe", en: "during a book reading, i served (together with roel, liz en kas) sweet potato gnocchi with parsley pesto\n\nduring an experimental music night, i served (together with marie, sam en kas) gazpacho, home-made sausage rolls and orange with garlic as a dessert" },
         photos: [
           "images/koken/catering/shibaura/shibaura1.webp",
-          "images/koken/catering/shibaura/shibaura22.webp",
-          "images/koken/catering/shibaura/shibaura4.webp",
-          "images/koken/catering/shibaura/shibaura7.webp",
-          "images/koken/catering/shibaura/shibaura8.webp",
           "images/koken/catering/shibaura/shibaura9.webp",
-        ],
-        tilt:  "tilt-3"
-      },
-      {
-        title: { nl: "SHIBAURA HOUSE, TOKYO", en: "SHIBAURA HOUSE, TOKYO" },
-        desc:  { nl: "tijdens een experimentele muziekavond, serveerde ik (samen met marie, sam en kas) gazpacho, huisgemaakte worstenbroodjes en sinaasappel met knoflook toe", en: "during an experimental music night, i served (together with marie, sam en kas) gazpacho, home-made sausage rolls and orange with garlic as a dessert" },
-        photos: [
+          "images/koken/catering/shibaura/shibaura22.webp",
+          "images/koken/catering/shibaura/shibaura8.webp",
           "images/koken/catering/shibaura/shibaura0.webp",
-          "images/koken/catering/shibaura/shibaura2.webp",
           "images/koken/catering/shibaura/shibaura3.webp",
+          "images/koken/catering/shibaura/shibaura2.webp",
           "images/koken/catering/shibaura/shibaura5.webp",
           "images/koken/catering/shibaura/shibaura6.webp",
         ],

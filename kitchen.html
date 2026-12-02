@@ -59,14 +59,12 @@
     var SETS = [
       {
         title: { nl: "BAKKERIJ MATER", en: "BAKERY MATER" },
-        desc:  { nl: "elke vrijdag houdt ik me bezig met het mengen, kneden, vouwen en vormen van zuurdesem deeg", en: "every friday, i'm occupied with mixing, kneading, folding and shaping sourdough" },
+        desc:  { nl: "in 2026 hield ik me wekelijks bezig met het mengen, kneden, vouwen en vormen van zuurdesem deeg", en: "in 2026, i've been occupied weekly with mixing, kneading, folding and shaping sourdough" },
         photos: [
           "images/koken/keuken/mater/mater_nye.webp",
           "images/koken/keuken/mater/baguettes.webp",
-          "images/koken/keuken/mater/pitas.webp",
           "images/koken/keuken/mater/boederij.webp",
-          "images/koken/keuken/mater/mater_vuurwerk.webp",
-          "images/koken/keuken/mater/bubbeldeeg.webp",
+          "images/koken/keuken/mater/pitas.webp",
         ],
         tilt:  "tilt-3"
       },
@@ -75,13 +73,11 @@
         desc:  { nl: "in 2025 stond ik wekelijks in de keuken van dit fine dining restaurant", en: "in 2025, i worked weekly in the kitchen of this fine dining restaurant" },
         photos: [
           "images/koken/keuken/testtafel/tt1.webp",
-          "images/koken/keuken/testtafel/tt8.webp",
-          "images/koken/keuken/testtafel/tt2.webp",
           "images/koken/keuken/testtafel/tt3.webp",
-          "images/koken/keuken/testtafel/tt4.webp",
-          "images/koken/keuken/testtafel/tt5.webp",
           "images/koken/keuken/testtafel/tt6.webp",
           "images/koken/keuken/testtafel/tt7.webp",
+          "images/koken/keuken/testtafel/tt8.webp",
+          "images/koken/keuken/testtafel/tt5.webp",
         ],
         tilt:  "tilt-2"
 
@@ -93,10 +89,8 @@
           "images/koken/keuken/sering/sering1.webp",
           "images/koken/keuken/sering/sering2.webp",
           "images/koken/keuken/sering/tt8-web.mp4",
-          "images/koken/keuken/sering/sering3.webp",
           "images/koken/keuken/sering/sering4.webp",
           "images/koken/keuken/sering/sering5.webp",
-          "images/koken/keuken/sering/sering6.webp",
           "images/koken/keuken/sering/sering7.webp",
         ],
         tilt:  "tilt-2"
@@ -104,15 +98,13 @@
       },
       {
         title: { nl: "MARUKIN RAMEN", en: "MARUKIN RAMEN" },
-        desc:  { nl: "voor een paar maanden, heb ik in tokyo gyoza's en ramen deeg leren maken. af en toe ging kas mee", en: "for a few months, i learned how to make gyoza's and ramen dough in tokyo. sometimes, kas joined me" },
+        desc:  { nl: "voor een paar maanden in 2025, heb ik in tokyo gyoza's en ramen deeg leren maken. af en toe ging kas mee", en: "for a few months in 2025, i learned how to make gyoza's and ramen dough in tokyo. sometimes, kas joined me" },
         photos: [
           "images/koken/keuken/japan ramen/ramen0.webp",
           "images/koken/keuken/japan ramen/ramen00.webp",
           "images/koken/keuken/japan ramen/ramen1.webp",
           "images/koken/keuken/japan ramen/ramen2.webp",
           "images/koken/keuken/japan ramen/ramen3.webp",
-          "images/koken/keuken/japan ramen/ramen4.webp",
-          "images/koken/keuken/japan ramen/ramen5.webp",
           "images/koken/keuken/japan ramen/ramen6.webp",
         ],
         tilt:  "tilt-3"
@@ -185,7 +177,7 @@
                     if(isVideo){
                       return (
                         '<video class="slide-video" ' +
-                        'muted loop playsinline preload="' + (shouldPrioritize ? 'metadata' : 'none') + '">' +
+                        'muted loop playsinline preload="none" poster="' + escapeHtml(p.replace(/\.mp4$/i, ".poster.webp")) + '">' +
                           '<source src="' + escapeHtml(p) + '" type="video/mp4">' +
                         '</video>'
                       );
