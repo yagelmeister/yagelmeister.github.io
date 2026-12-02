@@ -583,11 +583,12 @@ button.tag.tag-btn:hover{
   );
 }
 /* paginabeschrijving (intro-kaart) subtiel highlighten: net iets andere tint dan de andere kaarten */
+/* omgekeerd thema: donker in light mode, licht in dark mode */
 .card.intro,
 .card.intro:hover{
-  background: color-mix(in srgb, var(--card) 89%, var(--fg));
+  background: color-mix(in srgb, var(--fg) 90%, var(--card));
+  color: var(--card);
 }
-/* beschrijving iets donkerder/leesbaarder dan de grijze meta-tekst elders */
 .card.intro .meta{
-  color: color-mix(in srgb, var(--fg) 80%, var(--card));
+  color: color-mix(in srgb, var(--card) 85%, var(--fg));
 }
