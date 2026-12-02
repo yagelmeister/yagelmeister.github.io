@@ -334,46 +334,86 @@ html[data-theme="night"] .pill:hover{
   padding-top: 12px;
 }
 
-/* frame */
+/* frame: vaste hoogte (16:9 van de kaartbreedte), foto's lopen als filmstrip door */
 .slider-frame{
   position: relative;
   width: 100%;
   border: 1px solid var(--softline);
   overflow: hidden;
-  background: transparent;
-
-  /* fallback ratio als JS nog niet gelopen heeft */
   aspect-ratio: 16 / 9;
+  background: #000; /* altijd zwart achter/tussen de foto's, ook in light mode */
+  touch-action: pan-y; /* verticaal scrollen blijft werken, horizontaal = swipen */
+}
+/* galerij met alleen staande foto's: iets hoger (gezet door slider.js) */
+.slider-frame.tall{
+  aspect-ratio: 4 / 3;
 }
 .slider-frame::-webkit-scrollbar{
   display: none; /* Chrome/Safari */
 }
 
-/* track */
+/* track: foto's naast elkaar, elk in zijn eigen verhouding.
+   Instelknoppen voor de overgang tussen foto's:
+   --band  = het puur zwarte stuk tussen twee foto's
+   --fade  = hoe ver de zachte vervaging de foto in loopt (overlapt met de foto zelf) */
 .slider-track{
+  --band: 1px;
+  --fade: 60px;
   display: flex;
+  gap: var(--band);
   height: 100%;
-  width: 100%;
+  width: max-content;
   transform: translateX(0);
   will-change: transform;
 }
-
-/* slides */
-.slider-track img{
-  flex: 0 0 100%;
+/* 1 foto: gecentreerd, geen loop */
+.slider-track.single{
   width: 100%;
+  justify-content: center;
+}
+
+.slider-track > *{
+  flex: 0 0 auto;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
+  min-width: 120px; /* plekhouder tot de foto geladen is */
+}
+
+/* zachte overgang: de rand van elke foto loopt geleidelijk (ease-out) uit naar zwart */
+.slider-track:not(.single) > *{
+  --m: linear-gradient(to right,
+    rgba(0,0,0,0)    0,
+    rgba(0,0,0,.30)  calc(var(--fade) * .12),
+    rgba(0,0,0,.58)  calc(var(--fade) * .30),
+    rgba(0,0,0,.82)  calc(var(--fade) * .55),
+    rgba(0,0,0,.95)  calc(var(--fade) * .80),
+    #000             var(--fade),
+    #000             calc(100% - var(--fade)),
+    rgba(0,0,0,.95)  calc(100% - var(--fade) * .80),
+    rgba(0,0,0,.82)  calc(100% - var(--fade) * .55),
+    rgba(0,0,0,.58)  calc(100% - var(--fade) * .30),
+    rgba(0,0,0,.30)  calc(100% - var(--fade) * .12),
+    rgba(0,0,0,0)    100%);
+  -webkit-mask-image: var(--m);
+          mask-image: var(--m);
+}
+
+.slider-track img,
+.slider-track video{
+  height: 100%;
+  width: auto;
   display: block;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.slide img{ margin: 0 auto; }
+.slider-track.single > *{ min-width: 0; }
+.slider-track.single img,
+.slider-track.single video{
+  max-width: 100%;
+  object-fit: contain;
 }
 
 .slider-track video{
-  flex: 0 0 100%;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
   pointer-events: none;
 }
 

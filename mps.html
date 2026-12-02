@@ -14,6 +14,7 @@
   <meta name="description" content="mpsoundsystem — photos & sessions." />
 
   <link rel="stylesheet" href="styling.css" />
+  <script src="slider.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -197,7 +198,7 @@
 
         var loopPhotos;
         if(photos.length > 1){
-          loopPhotos = [last].concat(photos).concat([first]); // clone-last + echte fotos + clone-first
+          loopPhotos = photos.concat(photos, photos); // 3x achter elkaar: eindeloze filmstrip (zie slider.js)
         }else{
           loopPhotos = photos.slice();
         }
@@ -216,7 +217,7 @@
                 '<div class="slider-track">' +
                   loopPhotos.map(function(p, mediaIndex){
                     var isVideo = p.toLowerCase().endsWith(".mp4");
-                    var isPrimarySlide = photos.length > 1 ? mediaIndex === 1 : mediaIndex === 0;
+                    var isPrimarySlide = mediaIndex === 0;
                     var shouldPrioritize = idx < 2 && isPrimarySlide;
                     if(isVideo){
                       return (
@@ -226,7 +227,7 @@
                         '</video>'
                       );
                     }else{
-                      return '<img loading="' + (shouldPrioritize ? 'eager' : 'lazy') + '" fetchpriority="' + (shouldPrioritize ? 'high' : 'low') + '" decoding="async" src="' + escapeHtml(p) + '" alt="">';
+                      return '<div class="slide"><img loading="' + (shouldPrioritize ? 'eager' : 'lazy') + '" fetchpriority="' + (shouldPrioritize ? 'high' : 'low') + '" decoding="async" src="' + escapeHtml(p) + '" alt=""></div>';
                     }
                   }).join("") +
                 '</div>' +
@@ -254,363 +255,12 @@
       });
 
       wireSliders();
-      autoAspectRatio();
       kickVideos();
     }
 
-    function kickVideos(){
-      document.querySelectorAll(".slider-frame").forEach(function(frame){
-        var api = frame.__sliderApi;
-        if(api && typeof api.syncMedia === "function"){
-          api.syncMedia(true);
-        }
-      });
-    }
-
-    function autoAspectRatio(){
-      document.querySelectorAll(".slider-frame").forEach(function(frame){
-        var media = Array.from(frame.querySelectorAll("img, video"));
-        if(!media.length) return;
-        var primary = media.length >= 3 ? media[1] : media[0];
-        frame.style.aspectRatio = String(16/9);
-
-        function applyAspect(el){
-          var w, h;
-          if(el.tagName === "IMG"){
-            w = el.naturalWidth || 0;
-            h = el.naturalHeight || 0;
-          }else{
-            w = el.videoWidth || 0;
-            h = el.videoHeight || 0;
-          }
-          if(!w || !h) return false;
-          frame.style.aspectRatio = String(w / h);
-          return true;
-        }
-
-        if(applyAspect(primary)) return;
-
-        if(primary.tagName === "IMG"){
-          primary.addEventListener("load", function(){
-            applyAspect(primary);
-          }, { once:true });
-          return;
-        }
-
-        if(primary.readyState >= 1 && primary.videoWidth){
-          applyAspect(primary);
-          return;
-        }
-
-        primary.addEventListener("loadedmetadata", function(){
-          applyAspect(primary);
-        }, { once:true });
-      });
-    }
 
 
-   function wireSliders(){
-      var SPEED_AUTO = 60;       // px per soconde
-      var SPEED_USER = 180;      // px per soconde
-      var AUTO_DELAY = 700;      // ms wachten na in-beeld komen / mouseleave
-      var VIEW_THRESHOLD = 1.0;  // hoeveel van de slider in beeld moet zijn
 
-      var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
-        entries.forEach(function(entry){
-          var frame = entry.target;
-          var api = frame.__sliderApi;
-          if(!api) return;
-
-          api.inView = entry.isIntersecting && entry.intersectionRatio >= VIEW_THRESHOLD;
-
-          if(!api.inView){
-            api.stopAll();
-            api.pauseMedia();
-          }else{
-            api.syncMedia(true);
-            api.maybeScheduleAuto();
-          }
-        });
-      }, { threshold: [1] }) : null;
-
-      document.querySelectorAll(".slider").forEach(function(slider){
-        var frame = slider.querySelector(".slider-frame");
-        var track = slider.querySelector(".slider-track");
-        if(!frame || !track) return;
-
-        var slides = Array.from(track.querySelectorAll("img, video"));
-        if(slides.length < 2) return;
-
-        var leftZone  = slider.querySelector(".slider-hover.left");
-        var rightZone = slider.querySelector(".slider-hover.right");
-        if(!leftZone || !rightZone) return;
-
-        var dir = 0;
-        var raf = null;
-        var lastT = 0;
-
-        var offset = 0;     // px
-        var slideW = 0;     // px
-        var realCount = 0;  // echte fotos (zonder clones)
-
-        var hovering = false;
-        var inView = false;
-
-        var autoTimer = null;
-        var autoDir = 1; // standaard auto naar rechts
-
-        var api = { isAuto: false };
-        var lastActiveIndex = -1;
-
-        function apply(){
-          track.style.transform = "translateX(" + (-offset) + "px)";
-          syncMedia(false);
-        }
-
-        function configureVideo(v, mode){
-          v.muted = true;
-          v.defaultMuted = true;
-          v.playsInline = true;
-          v.loop = true;
-          v.autoplay = (mode === "play");
-
-          if(mode === "play" || mode === "warm"){
-            if(v.preload !== "auto") v.preload = "auto";
-            if(v.readyState === 0){
-              try{
-                v.load();
-              }catch(_err){}
-            }
-          }else if(v.preload !== "metadata"){
-            v.preload = "metadata";
-          }
-
-          if(mode === "play"){
-            var p = v.play();
-            if(p && typeof p.catch === "function"){
-              p.catch(function(){});
-            }
-            return;
-          }
-
-          v.pause();
-        }
-
-        function pauseAllMedia(){
-          slides.forEach(function(el){
-            if(el.tagName === "VIDEO"){
-              configureVideo(el, "idle");
-            }
-          });
-        }
-
-        function syncMedia(force){
-          if(!slideW || !slides.length) return;
-          var activeIndex = Math.round(offset / slideW);
-          if(!force && activeIndex === lastActiveIndex) return;
-          lastActiveIndex = activeIndex;
-
-          slides.forEach(function(el, mediaIndex){
-            if(el.tagName !== "VIDEO") return;
-            var distance = Math.abs(mediaIndex - activeIndex);
-            if(distance === 0){
-              configureVideo(el, "play");
-              return;
-            }
-            if(distance === 1){
-              configureVideo(el, "warm");
-              return;
-            }
-            configureVideo(el, "idle");
-          });
-        }
-
-        function recalc(){
-          slideW = frame.clientWidth;
-          realCount = slides.length >= 3 ? (slides.length - 2) : slides.length;
-
-          // startpositie: echte eerste (index 1) als we clones hebben
-          if(slides.length >= 3 && offset === 0){
-            offset = slideW;
-          }
-          apply();
-        }
-
-        function stopRAF(){
-          if(raf){
-            cancelAnimationFrame(raf);
-            raf = null;
-          }
-          lastT = 0;
-        }
-
-        function tick(t){
-          if(!lastT) lastT = t;
-          var dt = (t - lastT) / 1000;
-          lastT = t;
-
-          if(dir !== 0){
-            var speed = api.isAuto ? SPEED_AUTO : SPEED_USER;
-            offset += dir * speed * dt;
-
-            if(slides.length >= 3){
-              var min = 0;
-              var max = (realCount + 1) * slideW;
-
-              if(offset >= max){
-                offset = slideW;              // terug naar echte eerste
-              }else if(offset <= min){
-                offset = realCount * slideW;  // naar echte laatste
-              }
-            }else{
-              var max2 = (slides.length - 1) * slideW;
-              if(offset >= max2) offset = 0;
-              if(offset < 0) offset = max2;
-            }
-
-            apply();
-          }
-
-          raf = requestAnimationFrame(tick);
-        }
-
-        function startRAF(newDir, isAuto){
-          api.isAuto = !!isAuto;   // true = auto, false = user
-          dir = newDir;
-          if(raf) return;
-          lastT = 0;
-          raf = requestAnimationFrame(tick);
-        }
-
-        function stopMove(){
-          dir = 0;
-          stopRAF();
-        }
-
-        function clearAutoTimer(){
-          if(autoTimer){
-            clearTimeout(autoTimer);
-            autoTimer = null;
-          }
-        }
-
-        function stopAll(){
-          clearAutoTimer();
-          stopMove();
-        }
-
-        function maybeScheduleAuto(){
-          clearAutoTimer();
-          if(!inView) return;
-          if(hovering) return;
-
-          autoTimer = setTimeout(function(){
-            if(!inView) return;
-            if(hovering) return;
-            startRAF(autoDir, true);
-          }, AUTO_DELAY);
-        }
-
-        function setHover(state){
-          hovering = state;
-          if(hovering){
-            stopAll();
-          }else{
-            maybeScheduleAuto();
-          }
-        }
-
-        function snap(oneDir){
-          stopAll();
-          recalc();
-
-          // 🔑 eerst exact uitlijnen op huidige slide
-          var idx = Math.round(offset / slideW);
-          idx += oneDir;
-
-          if(slides.length >= 3){
-            // rekening houden met clones
-            if(idx >= realCount + 1) idx = 1;
-            if(idx <= 0) idx = realCount;
-          }else{
-            var maxIdx = slides.length - 1;
-            if(idx > maxIdx) idx = 0;
-            if(idx < 0) idx = maxIdx;
-          }
-
-          offset = idx * slideW;
-          apply();
-          maybeScheduleAuto();
-        }
-
-
-        // init
-        recalc();
-
-        // resize: behoud ongeveer dezelfde "index"
-        window.addEventListener("resize", function(){
-          var oldW = slideW || frame.clientWidth;
-          var idx = oldW ? (offset / oldW) : 0;
-          recalc();
-          offset = idx * slideW;
-          apply();
-        });
-
-        // Hover gedrag
-        frame.addEventListener("mouseenter", function(){ setHover(true); });
-        frame.addEventListener("mouseleave", function(){
-          setHover(false);
-          stopMove();
-        });
-
-        // User control via zones (hover)
-        leftZone.addEventListener("mouseenter", function(){
-          setHover(true);
-          startRAF(-1, false);
-        });
-        rightZone.addEventListener("mouseenter", function(){
-          setHover(true);
-          startRAF(1, false);
-        });
-
-        leftZone.addEventListener("mouseleave", function(){
-          stopMove();
-          setHover(false);
-        });
-        rightZone.addEventListener("mouseleave", function(){
-          stopMove();
-          setHover(false);
-        });
-
-        // Click = snap 1 slide
-        leftZone.addEventListener("click", function(e){
-          e.preventDefault();
-          snap(-1);
-        });
-        rightZone.addEventListener("click", function(e){
-          e.preventDefault();
-          snap(1);
-        });
-
-        // “API” voor IntersectionObserver
-        frame.__sliderApi = {
-          get inView(){ return inView; },
-          set inView(v){ inView = !!v; },
-          stopAll: stopAll,
-          pauseMedia: pauseAllMedia,
-          syncMedia: syncMedia,
-          maybeScheduleAuto: maybeScheduleAuto
-        };
-
-        if(io){
-          io.observe(frame);
-        }else{
-          inView = true;
-          syncMedia(true);
-          maybeScheduleAuto();
-        }
-      });
-    }
 
     (function(){
       var dict = {
