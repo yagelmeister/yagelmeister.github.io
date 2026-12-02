@@ -20,9 +20,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 
   <style>
-    /* data page grid: 3 tiles like home */
+    /* 2 kaarten, even breed als in een 3-koloms grid, samen gecentreerd */
     main.grid.data{
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, calc((100% - 2 * 18px) / 3));
+      justify-content: center;
     }
 
     @media (max-width: 900px){
@@ -67,13 +68,13 @@
         </div>
       </a>
 
-      <a class="card tilt-3" href="studies.html">
+      <!-- <a class="card tilt-3" href="studies.html">
         <div>
           <video class="card-image" src="images/data/studie/gridanimatie-web.mp4" autoplay="true" muted loop playsinline preload="metadata"></video>
           <div class="label" data-i18n="studies_label">COMPUTATIONAL SCIENCE</div>
           <div class="meta" data-i18n="studies_meta">models created at the university</div>
         </div>
-      </a>
+      </a> -->
     </main>
 
     <footer>

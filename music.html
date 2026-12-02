@@ -22,9 +22,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 
   <style>
-    /* 4-up grid instead of 3 */
+    /* 2 kaarten, even breed als in een 3-koloms grid, samen gecentreerd */
     main.grid.music{
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, calc((100% - 2 * 18px) / 3));
+      justify-content: center;
     }
 
     @media (max-width: 900px){
