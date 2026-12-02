@@ -14,7 +14,8 @@
 
       SETS.forEach(function(s, idx){
         var card = document.createElement("div");
-        card.className = "card player " + (s.tilt || "") + " " + (s.size || "");
+        // vaste afwisseling: intro = tilt-1, daarna 2,3,1,2,3...
+        card.className = "card player tilt-" + (((idx + 1) % 3) + 1) + " " + (s.size || "");
         card.setAttribute("data-set-card", "1");
 
         var title = (s.title && (s.title[lang] || s.title.nl)) || "Set";
@@ -160,7 +161,6 @@
           "images/koken/catering/sandwich_popup/yakdee-07.webp",
           "images/koken/catering/sandwich_popup/yakdee-06.webp",
         ],
-        tilt:  "tilt-1"
       },
       {
         title: { nl: "HALLOWEEN AT NO LIMITS ART CASTLE", en: "HALLOWEEN AT NO LIMITS ART CASTLE" },
@@ -172,7 +172,6 @@
           "images/koken/catering/halloween/hallo3.webp",
           "images/koken/catering/halloween/hallo4.webp",
         ],
-        tilt:  "tilt-2"
       },
       {
         title: { nl: "BAKKERIJ MATER RAMEN POPUP", en: "BAKERY MATER RAMEN POPUP" },
@@ -184,7 +183,6 @@
           "images/koken/catering/asperge_diner/asperge3.webp",
           "images/koken/catering/asperge_diner/asperge4-web.mp4",
         ],
-        tilt:  "tilt-1"
       },
       {
         title: { nl: "OY VEY FESTIVAL", en: "OY VEY FESTIVAL" },
@@ -197,7 +195,6 @@
           "images/koken/catering/challah_babka/chal5-web.mp4",
           "images/koken/catering/challah_babka/babk3.webp",
         ],
-        tilt:  "tilt-1"
       },
       {
         title: { nl: "EXPOSITIE OPENING SEXYLAND", en: "EXHIBITION OPENING SEXYLAND" },
@@ -210,7 +207,6 @@
           "images/koken/catering/sexyland saoto/sexy3.webp",
 
         ],
-        tilt:  "tilt-2"
       },
       {
         title: { nl: "TULP REVEAL NEDERLANDSE AMBASSADE IN TOKYO", en: "TULIP REVEAL DUTCH EMBASSY IN TOKYO" },
@@ -223,7 +219,6 @@
           "images/koken/catering/japan ambassade/worstbr3.webp",
           "images/koken/catering/japan ambassade/worstbr5.webp",
         ],
-        tilt:  "tilt-2"
       },
       {
         title: { nl: "GREENPEACE KLIMMERS TRAININGWEEKENDEN", en: "GREENPEACE CLIMBERS TRAININGWEEKENDS" },
@@ -234,7 +229,6 @@
           "images/koken/catering/greenpeace_2/gp1.webp",
           "images/koken/catering/greenpeace_1/greenpeace6.webp",
         ],
-        tilt:  "tilt-3"
       },
       {
         title: { nl: "SHIBAURA HOUSE, TOKYO", en: "SHIBAURA HOUSE, TOKYO" },
@@ -250,7 +244,6 @@
           "images/koken/catering/shibaura/shibaura5.webp",
           "images/koken/catering/shibaura/shibaura6.webp",
         ],
-        tilt:  "tilt-2"
       }
     ];
 

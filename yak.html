@@ -226,68 +226,58 @@
         source: "echobox",
         image: "images/muziek/yak/echobox_yak.webp",
         track: "yak #1",
-        tilt:  "tilt-2"
       },
       {
         title: { nl: "Radio TNP — 25.09.2026", en: "Radio TNP — 25.09.2026" },
         // desc:  { nl: "slow jams, groove en balearica", en: "slow jams, groove and balearica" },
         tags:  ["drum focussed", "groove", "trancy angelic", "mid tempo"],
         url:   "https://soundcloud.com/radiotemponaopara/yak-25092026",
-        tilt:  "tilt-1"
       },
       {
         title: { nl: "Radio Radio FM — 18.12.2025", en: "Radio Radio FM — 18.12.2025" },
         // desc:  { nl: "Progressive- en trance house.", en: "Progressive- en trance house." },
         tags:  ["progressive", "trance house"],
         url:   "https://soundcloud.com/radioradiofm/rrfm-o-yak-o-18-12-2025",
-        tilt:  "tilt-2"
       },
       {
         title: { nl: "Radio TNP — 15.11.2024", en: "Radio TNP — 15.11.2024" },
         // desc:  { nl: "slow jams, groove en balearica", en: "slow jams, groove and balearica" },
         tags:  ["slow jams", "groove", "balearica"],
         url:   "https://soundcloud.com/radiotemponaopara/yak-15-11-2024",
-        tilt:  "tilt-1"
       },
       {
         title: { nl: "Radio Radio FM — 22.01.2025", en: "Radio Radio FM — 22.01.2025" },
         // desc:  { nl: "Progressive- en trance house.", en: "Progressive- en trance house." },
         tags:  ["progressive", "trance house"],
         url:   "https://soundcloud.com/radioradiofm/rrfm-yak-22-01-2025",
-        tilt:  "tilt-2"
       },
       {
         title: { nl: "Studio \\K — 26.01.2024", en: "Studio \\K — 26.01.2024" },
         // desc:  { nl: "Progressive- en 90s house", en: "Progressive- and 90s house" },
         tags:  ["progressive", "90s house"],
         url:   "https://soundcloud.com/ditisstudiok/yak-26012024",
-        tilt:  "tilt-2"
       },
       {
         title: { nl: "Slim Radio — 02.04.2024", en: "Slim Radio — 02.04.2024" },
         tags:  ["dub", "slow jams", "mid tempo"],
         url:   "https://soundcloud.com/slimradio/floating-on-the-groove-with-yak-020424",
-        tilt:  "tilt-1"
       },
       {
         title: { nl: "Radio TNP — 03.09.2022", en: "Radio TNP — 03.09.2022" },
         // desc:  { nl: "World en funk; Mijn allereerste radio show :——)", en: "World and funk; My very first radio show :——)" },
         tags:  ["world", "groove", "radio debut"],
         url:   "https://soundcloud.com/radiotemponaopara/yak-03-09-2022",
-        tilt:  "tilt-1"
       },
       {
         title: { nl: "Slim Radio — 20.02.2024", en: "Slim Radio — 20.02.2024" },
         tags:  ["dub", "ambient", "mid tempo"],
         url:   "https://soundcloud.com/slimradio/floating-on-the-groove-200224",
-        tilt:  "tilt-1"
       },
       {
         title: { nl: "Radio 80000 — 10.09.2024", en: "Radio 80000 — 10.09.2024" },
         // desc:  { nl: "House en stampot bij de daklozenopvang", en: "House and 'stampot' at the homeless shelter" },
         tags:  ["90s house", "stampot"],
         url:   "https://soundcloud.com/radio80000/appetizer-w-yak-yagel-100924",
-        tilt:  "tilt-3"
       }
     ];
 
@@ -375,10 +365,11 @@
           }
           return false;
         })
-        .forEach(function(m){
+        .forEach(function(m, i){
           var card = document.createElement("div");
           card.setAttribute("data-mix-card", "1");
-          card.className = "card player " + (m.tilt || "") + " " + (m.size || "");
+          // vaste afwisseling: na intro (1) en filter (2) verder met 3,1,2...
+          card.className = "card player tilt-" + (((i + 2) % 3) + 1) + " " + (m.size || "");
 
           var title = (m.title && (m.title[lang] || m.title.nl)) || "Mix";
           var tags = (m.tags || []);

@@ -71,7 +71,6 @@
           "images/data/studie/scientific_comp/dx_0_015_log.webp",
         ],
         size:  "span-3 row-2",
-        tilt:  "tilt-2"
       },
     ];
 
@@ -103,7 +102,8 @@
       SETS.forEach(function(s, idx){
         var card = document.createElement("div");
         card.setAttribute("data-set-card", "1");
-        card.className = "card player " + (s.tilt || "") + " " + (s.size || "");
+        // vaste afwisseling: intro = tilt-1, daarna 2,3,1,2,3...
+        card.className = "card player tilt-" + (((idx + 1) % 3) + 1) + " " + (s.size || "");
         
 
         var title = (s.title && (s.title[lang] || s.title.nl)) || "Set";

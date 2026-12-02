@@ -76,7 +76,6 @@
           "images/muziek/mps/rave/mps_rave_1_07.webp",
         ],
         size:  "span-3 row-2",
-        tilt:  "tilt-2"
       },
       {
         title: { nl: "Zuiderzeeweg festival '24", en: "Zuiderzeeweg festival '24" },
@@ -94,7 +93,6 @@
           "images/muziek/mps/zzw/DAY-06.webp",
         ],
         size:  "span-3 row-2",
-        tilt:  "tilt-2"
       },
       {
         title: { nl: "Spaghetti fundraiser bij Rita's leefhuis", en: "Spaghetti fundraiser at Rita's living space" },
@@ -109,7 +107,6 @@
           "images/muziek/mps/ritas/rita7.webp",
         ],
         size:  "span-3 row-2",
-        tilt:  "tilt-2"
       },
       {
         title: { nl: "Spatial Sensations", en: "Spatial Sensations" },
@@ -125,7 +122,6 @@
           "images/muziek/mps/spatial/spatial_08.webp"
         ],
         size:  "span-3 row-2",
-        tilt:  "tilt-1"
       },
       {
         title: { nl: "NYE '24", en: "NYE '24" },
@@ -136,7 +132,6 @@
           "images/muziek/mps/nye/night2_03.webp"
         ],
         size:  "span-3 row-2",
-        tilt:  "tilt-3"
       },
       {
         title: { nl: "La Salinié Festival '25", en: "La Salinié Festival '25" },
@@ -154,7 +149,6 @@
           "images/muziek/mps/salinie/salinie2_10.webp",
         ],
         size:  "span-3 row-2",
-        tilt:  "tilt-2"
       },
     ];
 
@@ -186,7 +180,8 @@
       SETS.forEach(function(s, idx){
         var card = document.createElement("div");
         card.setAttribute("data-set-card", "1");
-        card.className = "card player " + (s.tilt || "") + " " + (s.size || "");
+        // vaste afwisseling: intro = tilt-1, daarna 2,3,1,2,3...
+        card.className = "card player tilt-" + (((idx + 1) % 3) + 1) + " " + (s.size || "");
         
 
         var title = (s.title && (s.title[lang] || s.title.nl)) || "Set";

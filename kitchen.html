@@ -70,7 +70,6 @@
           "images/koken/keuken/mater/boederij.webp",
           "images/koken/keuken/mater/pitas.webp",
         ],
-        tilt:  "tilt-3"
       },
       {
         title: { nl: "TESTTAFEL", en: "TESTTAFEL" },
@@ -83,7 +82,6 @@
           "images/koken/keuken/testtafel/tt8.webp",
           "images/koken/keuken/testtafel/tt5.webp",
         ],
-        tilt:  "tilt-2"
 
       },
       {
@@ -97,7 +95,6 @@
           "images/koken/keuken/sering/sering5.webp",
           "images/koken/keuken/sering/sering7.webp",
         ],
-        tilt:  "tilt-2"
 
       },
       {
@@ -111,7 +108,6 @@
           "images/koken/keuken/japan ramen/ramen3.webp",
           "images/koken/keuken/japan ramen/ramen6.webp",
         ],
-        tilt:  "tilt-3"
       }
     ];
 
@@ -141,7 +137,8 @@
 
       SETS.forEach(function(s, idx){
         var card = document.createElement("div");
-        card.className = "card player " + (s.tilt || "") + " " + (s.size || "");
+        // vaste afwisseling: intro = tilt-1, daarna 2,3,1,2,3...
+        card.className = "card player tilt-" + (((idx + 1) % 3) + 1) + " " + (s.size || "");
         card.setAttribute("data-set-card", "1");
 
         var title = (s.title && (s.title[lang] || s.title.nl)) || "Set";
