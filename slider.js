@@ -156,8 +156,28 @@
     var hovering = false, inView = false, visible = false, dragging = false;
     var autoTimer = null;
 
+    // elke slide expliciet in px: hoogte = frame, breedte = hoogte x eigen verhouding van de foto.
+    // (iOS Safari rekent anders bij height:100% in flex-items en knijpt foto's dan smal/verticaal)
+    function sizeItems(){
+      var h = frame.clientHeight;
+      if(!h) return;
+      track.style.height = h + "px";
+      items.forEach(function(el){
+        var m = el.matches("img, video") ? el : el.querySelector("img, video");
+        if(!m) return;
+        var w = m.naturalWidth || m.videoWidth || 0;
+        var mh = m.naturalHeight || m.videoHeight || 0;
+        if(!w || !mh) return;
+        var px = (h * w / mh).toFixed(2) + "px";
+        if(el.style.width !== px){ el.style.width = px; el.style.minWidth = "0"; }
+        if(m !== el){ m.style.width = "100%"; }
+        m.style.height = h + "px";
+      });
+    }
+
     function measure(){
       updateTall(frame, track);
+      sizeItems();
       frameW = frame.clientWidth;
       var a = items[0], b = items[count];
       setW = (a && b) ? (b.getBoundingClientRect().left - a.getBoundingClientRect().left) : 0; // subpixel-exact
@@ -308,7 +328,9 @@
     window.addEventListener("resize", measure);
     // track verandert van maat (foto geladen, frame hoger door .tall, ...) -> looplengte opnieuw meten
     if("ResizeObserver" in window){
-      new ResizeObserver(function(){ measure(); }).observe(track);
+      var ro = new ResizeObserver(function(){ measure(); });
+      ro.observe(track);
+      ro.observe(frame);
     }
 
     frame.__sliderApi = {
