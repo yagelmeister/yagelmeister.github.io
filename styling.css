@@ -343,6 +343,9 @@ html[data-theme="night"] .pill:hover{
   aspect-ratio: 16 / 9;
   background: #000; /* altijd zwart achter/tussen de foto's, ook in light mode */
   touch-action: pan-y; /* verticaal scrollen blijft werken, horizontaal = swipen */
+  /* verhoudingen begrenzen (slider.js): liggend max 3:2, staand min 4:5, rest gecentreerd bijgesneden */
+  --ratio-min: 0.8;
+  --ratio-max: 1.5;
 }
 /* galerij met alleen staande foto's: iets hoger (gezet door slider.js) */
 .slider-frame.tall{
@@ -357,8 +360,8 @@ html[data-theme="night"] .pill:hover{
    --band  = het puur zwarte stuk tussen twee foto's
    --fade  = hoe ver de zachte vervaging de foto in loopt (overlapt met de foto zelf) */
 .slider-track{
-  --band: 1px;
-  --fade: 60px;
+  --band: 8px;
+  --fade: 6px;
   display: flex;
   gap: var(--band);
   height: 100%;

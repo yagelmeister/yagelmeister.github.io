@@ -15,6 +15,12 @@
 
   <link rel="stylesheet" href="styling.css" />
   <script src="slider.js"></script>
+  <style>
+    /* mps: designs lopen in elkaar over -> niet bijsnijden, geen zwarte band, geen fade */
+    .slider-frame{ --ratio-min: none; --ratio-max: none; }
+    .slider-track{ --band: 0px; }
+    .slider-track:not(.single) > *{ -webkit-mask-image: none; mask-image: none; }
+  </style>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

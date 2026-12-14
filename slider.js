@@ -10,6 +10,39 @@
   var SNAP_MS = 320;         // duur van klik-animatie
   var COPIES = 3;            // moet gelijk zijn aan het aantal kopieën dat de pagina rendert
 
+  // uitsnede per foto bijsturen (bestandsnaam -> instellingen), voor foto's waar het midden niet werkt.
+  //   pos: welk deel blijft staan (object-position, "x y"):
+  //        "50% 0%"   = bovenkant blijft, alleen onderkant eraf
+  //        "50% 100%" = onderkant blijft, alleen bovenkant eraf
+  //        "0% 50%"   = linkerkant blijft, alleen rechts eraf
+  //        "100% 50%" = rechterkant blijft, alleen links eraf
+  //        tussenwaarden = verdeeld, bv. "50% 70%" = meer van boven, minder van onder
+  //   min / max: eigen grens voor deze foto (anders --ratio-min / --ratio-max uit de CSS)
+  // standaard positie per pagina: CSS --crop-pos op .slider-frame
+  var CROP = {
+    // de kloof
+    "sam2.webp":       { pos: "50% 0%", min: 0.7 },
+    "lasagne3.webp":   { pos: "50% 0%" },
+    "peer3.webp":      { pos: "50% 70%" },
+    "peer4.webp":      { pos: "50% 70%" },
+    "rijstnoot2.webp": { pos: "35% 50%" },
+    "oko1.webp":       { pos: "0% 50%" },
+    "oko4.webp":       { pos: "30% 50%" },
+    "oko6.webp":       { pos: "30% 50%" },
+    // catering
+    "chal1-web.mp4":   { pos: "50% 70%" },
+    "hot1.webp":       { pos: "50% 100%" },
+    "hot2.webp":       { pos: "50% 100%" },
+    "hallo2.webp":     { pos: "50% 0%" },
+    // kitchen (rest van kitchen: alleen rechts eraf, zie kitchen.html)
+    "tt8.webp":        { pos: "100% 50%" },
+    "tt8-web.mp4":     { pos: "100% 50%" }
+  };
+  function mediaName(m){
+    var s = m.querySelector && m.querySelector("source");
+    return ((s && s.getAttribute("src")) || m.getAttribute("src") || "").split("/").pop();
+  }
+
   function easeOut(t){ return 1 - Math.pow(1 - t, 3); }
 
   // Video's spelen altijd door zodra ze klaar zijn: nooit pauzeren (ook niet bij hover,
@@ -162,16 +195,27 @@
       var h = frame.clientHeight;
       if(!h) return;
       track.style.height = h + "px";
+      // optioneel: verhoudingen begrenzen (CSS --ratio-min / --ratio-max op .slider-frame),
+      // zodat staande en liggende foto's dichter bij elkaar liggen; de rest wordt gecentreerd bijgesneden
+      var cs = getComputedStyle(frame);
+      var rMin = parseFloat(cs.getPropertyValue("--ratio-min")) || 0;
+      var rMax = parseFloat(cs.getPropertyValue("--ratio-max")) || Infinity;
+      var pagePos = cs.getPropertyValue("--crop-pos").trim() || "50% 50%";
       items.forEach(function(el){
         var m = el.matches("img, video") ? el : el.querySelector("img, video");
         if(!m) return;
         var w = m.naturalWidth || m.videoWidth || 0;
         var mh = m.naturalHeight || m.videoHeight || 0;
         if(!w || !mh) return;
-        var px = (h * w / mh).toFixed(2) + "px";
+        var c = CROP[mediaName(m)] || {};
+        var lo = (c.min != null) ? c.min : rMin, hi = (c.max != null) ? c.max : rMax;
+        var r = Math.min(hi, Math.max(lo, w / mh));
+        var px = (h * r).toFixed(2) + "px";
         if(el.style.width !== px){ el.style.width = px; el.style.minWidth = "0"; }
-        if(m !== el){ m.style.width = "100%"; }
+        m.style.width = (m !== el) ? "100%" : px;
         m.style.height = h + "px";
+        m.style.objectFit = "cover";
+        m.style.objectPosition = c.pos || pagePos;
       });
     }
 
