@@ -10,55 +10,18 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>yagel.nl – spreiding</title>
-  <meta name="description" content="Regionale spreiding – interactieve visualisatie." />
+  <title>yagel.nl – nidap</title>
+  <meta name="description" content="NIDAP: four public dashboards on the Dutch higher-education market." />
 
-  <!-- shared styling -->
   <link rel="stylesheet" href="styling.css" />
 
-  <!-- fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://tools.nidap.com">
   <link
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap"
     rel="stylesheet"
   />
-
-  <style>
-    /* container for embedded tool */
-    .embed-wrap{
-      border: 1.5px solid var(--line);
-      border-radius: 12px 4px 12px 4px;
-      overflow: hidden;
-      background: var(--card);
-      position: relative;
-    }
-
-    .embed-wrap::after{
-      content:"";
-      position:absolute;
-      inset: 6px -6px -6px 6px;
-      border: 1px solid var(--line);
-      border-radius: 12px 4px 12px 4px;
-      opacity: 0.16;
-      pointer-events:none;
-    }
-
-    .embed-iframe{
-      width: 100%;
-      height: min(90vh, 1100px);
-      min-height: 720px;
-      border: 0;
-      display: block;
-    }
-
-    @media (max-width: 760px){
-      .embed-iframe{
-        height: 80vh;
-        min-height: 520px;
-      }
-    }
-  </style>
 </head>
 
 <body>
@@ -76,18 +39,67 @@
       <div class="rule"></div>
     </header>
 
-    <main aria-label="Spreiding visualisatie">
-      <div class="embed-wrap embed-wrap--spreiding">
-        <iframe
-          id="nidap-spreiding"
-          class="embed-iframe embed-iframe--spreiding"
-          src="https://tools.nidap.com/Spreiding/Regio_visualisatie.html"
-          title="NIDAP spreiding visualisatie"
-          loading="lazy"
-          referrerpolicy="no-referrer"
-          allowfullscreen
-        ></iframe>
-      </div>
+    <main class="case" aria-labelledby="case-title">
+
+      <!-- kop -->
+      <section>
+        <p class="kicker">
+          <span>NIDAP</span>
+          <span data-i18n="kicker_role">Data scientist</span>
+          <span data-i18n="kicker_field">Education &amp; labour market</span>
+        </p>
+        <h1 class="case-title" id="case-title" data-i18n="title">Dashboards on the Dutch education market</h1>
+        <p class="lede" data-i18n="lede">At NIDAP I build open dashboards for universities, colleges and policy makers: where students enrol, how a programme compares to similar ones, and what the labour market asks for. These four are public. Try them below.</p>
+      </section>
+
+      <!-- kerncijfers -->
+      <dl class="facts">
+        <div class="fact"><dd>4</dd><dt data-i18n="f_dash">public dashboards</dt></div>
+        <div class="fact"><dd data-i18n="f_levels_n">hbo + wo</dd><dt data-i18n="f_levels">all higher education</dt></div>
+        <div class="fact"><dd>35</dd><dt data-i18n="f_regions">labour-market regions</dt></div>
+        <div class="fact"><dd data-i18n="f_src_n">DUO</dd><dt data-i18n="f_src">+ Jobfeed vacancy data</dt></div>
+      </dl>
+
+      <!-- dashboards -->
+      <section aria-labelledby="dash-heading">
+        <h2 class="sec-label" id="dash-heading" style="position:static;margin-bottom:14px"><b>01</b><span data-i18n="s1">The dashboards</span></h2>
+
+        <div class="dash-tabs" role="tablist" aria-label="Dashboards">
+          <button class="dash-tab" role="tab" type="button" id="tab-spreiding" data-dash="spreiding" aria-controls="dash-panel"><span class="n">01</span><span data-i18n="t_spreiding">Regional spread</span></button>
+          <button class="dash-tab" role="tab" type="button" id="tab-vergelijken" data-dash="vergelijken" aria-controls="dash-panel"><span class="n">02</span><span data-i18n="t_vergelijken">Compare intake</span></button>
+          <button class="dash-tab" role="tab" type="button" id="tab-trends" data-dash="trends" aria-controls="dash-panel"><span class="n">03</span><span data-i18n="t_trends">Intake trends</span></button>
+          <button class="dash-tab" role="tab" type="button" id="tab-engels" data-dash="engels" aria-controls="dash-panel"><span class="n">04</span><span data-i18n="t_engels">English-language vacancies</span></button>
+        </div>
+
+        <div id="dash-panel" role="tabpanel">
+          <div class="dash-info">
+            <div>
+              <h3 id="dash-title"></h3>
+              <p id="dash-desc"></p>
+              <div class="dash-src" id="dash-src"></div>
+            </div>
+            <a class="pill dash-open" id="dash-open" href="#" target="_blank" rel="noopener" data-i18n="open_full">Open full screen ↗</a>
+          </div>
+
+          <div class="window">
+            <div class="window-bar">
+              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="window-url" id="dash-url"></span>
+            </div>
+            <div class="window-stage" id="dash-stage" data-loading="loading…"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- achtergrond -->
+      <section class="sec">
+        <h2 class="sec-label"><b>02</b><span data-i18n="s2">Behind them</span></h2>
+        <div class="sec-body">
+          <p data-i18n="s2_p1">Programme names in public data are messy: the same field of study goes by dozens of names. Every hbo and wo programme is therefore sorted into NIDAP categories, so you can compare like with like across institutions, regions and years.</p>
+          <p data-i18n="s2_p2">The dashboards are small, fast web pages without a BI platform behind them, so they load anywhere and embed in any site, including this one.</p>
+          <p><a class="pill" href="https://www.nidap.com/databases-en-dashboards" target="_blank" rel="noopener" data-i18n="more">More on nidap.com ↗</a></p>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -98,113 +110,181 @@
   </div>
 
   <script>
-    (function(){
-      var lastIframeWidth = 0;
-
-      function getSpreidingIframe(){
-        return document.getElementById("nidap-spreiding");
-      }
-
-      function getIframeWidth(iframe){
-        return Math.round(iframe.getBoundingClientRect().width);
-      }
-
-      function rememberIframeWidth(){
-        var iframe = getSpreidingIframe();
-        if (!iframe) return;
-        lastIframeWidth = getIframeWidth(iframe);
-      }
-
-      window.addEventListener("resize", function() {
-        var iframe = getSpreidingIframe();
-        if (!iframe) return;
-
-        var iframeWidth = getIframeWidth(iframe);
-        if (!lastIframeWidth) {
-          lastIframeWidth = iframeWidth;
-          return;
-        }
-
-        if (Math.abs(iframeWidth - lastIframeWidth) > 1) {
-          lastIframeWidth = iframeWidth;
-          iframe.style.height = "";
-        }
-      });
-
-      window.addEventListener("message", function(event) {
-        if (event.origin !== "https://tools.nidap.com") return;
-        if (!event.data || event.data.type !== "nidap-spreiding-height") return;
-
-        var iframe = getSpreidingIframe();
-        if (!iframe) return;
-
-        iframe.style.height = event.data.height + "px";
-        rememberIframeWidth();
-      });
-
-      rememberIframeWidth();
-    })();
-  </script>
-
-  <script>
     /* theme */
     (function(){
       var savedTheme = localStorage.getItem("theme");
       document.documentElement.setAttribute("data-theme", savedTheme || "auto");
     })();
 
-    /* language */
-    (function(){
-      var dict = {
-        nl: {
-          name: "YA'GEL SCHOONDERBEEK",
-          pill_home: "HOME",
-          pill_back: "DATA",
-          pill_contact: "CONTACT"
-        },
-        en: {
-          name: "YA'GEL SCHOONDERBEEK",
-          pill_home: "HOME",
-          pill_back: "DATA",
-          pill_contact: "CONTACT"
-        }
-      };
-
-      function applyLang(lang){
-        var pack = dict[lang] || dict.nl;
-
-        // DOM state (for CSS hooks)
-        document.documentElement.lang = lang;
-        document.documentElement.setAttribute("data-lang", lang);
-
-        // Text replacements
-        document.querySelectorAll("[data-i18n]").forEach(function(el){
-          var key = el.getAttribute("data-i18n");
-          if(pack[key]) el.textContent = pack[key];
-        });
-
-        // Toggle button state
-        document.querySelectorAll(".lang-btn").forEach(function(btn){
-          btn.setAttribute(
-            "aria-pressed",
-            btn.getAttribute("data-lang") === lang ? "true" : "false"
-          );
-        });
-
-        // Persistence across pages
-        localStorage.setItem("yagel_lang", lang);
+    var dict = {
+      nl: {
+        kicker_role: "Data scientist",
+        kicker_field: "Onderwijs & arbeidsmarkt",
+        title: "Dashboards over de Nederlandse onderwijsmarkt",
+        lede: "Bij NIDAP bouw ik open dashboards voor hogescholen, universiteiten en beleidsmakers: waar studenten instromen, hoe een opleiding zich verhoudt tot vergelijkbare opleidingen, en waar de arbeidsmarkt om vraagt. Deze vier zijn openbaar. Probeer ze hieronder.",
+        f_dash: "openbare dashboards",
+        f_levels_n: "hbo + wo",
+        f_levels: "heel het hoger onderwijs",
+        f_regions: "arbeidsmarktregio's",
+        f_src_n: "DUO",
+        f_src: "+ vacaturedata van Jobfeed",
+        s1: "De dashboards",
+        t_spreiding: "Regionale spreiding",
+        t_vergelijken: "Instroom vergelijken",
+        t_trends: "Instroomtrends",
+        t_engels: "Engelstalige vacatures",
+        d_spreiding: "Waar in Nederland worden opleidingen aangeboden, en hoeveel studenten trekken ze? Kies categorieën, vorm (voltijd, deeltijd, duaal) en type (associate degree, bachelor, master), en bekijk het per provincie of arbeidsmarktregio.",
+        d_vergelijken: "Kies een instelling en een opleiding, en zie hoe de instroom zich verhoudt tot vergelijkbare opleidingen en de landelijke trend.",
+        d_trends: "Stel je eigen grafiek met instroomtrends samen: kies opleidingscategorieën, hbo en/of wo, en het type opleiding.",
+        d_engels: "Hoe vaak worden vacatures voor hoger opgeleiden in het Engels geschreven? Per beroepsgroep, op hbo- en wo-niveau.",
+        src_duo: "bron: DUO open data",
+        src_duo_cat: "bron: DUO open data · NIDAP-indeling",
+        src_jobfeed: "bron: Jobfeed",
+        open_full: "Open volledig scherm ↗",
+        loading: "laden…",
+        s2: "Achter de schermen",
+        s2_p1: "Opleidingsnamen in openbare data zijn rommelig: hetzelfde vakgebied heeft tientallen namen. Daarom is elke hbo- en wo-opleiding ingedeeld in NIDAP-categorieën, zodat je appels met appels vergelijkt, over instellingen, regio's en jaren heen.",
+        s2_p2: "De dashboards zijn kleine, snelle webpagina's zonder BI-platform erachter. Ze laden overal en passen in elke site, ook in deze.",
+        more: "Meer op nidap.com ↗",
+        pill_home: "HOME",
+        pill_back: "DATA",
+        pill_contact: "CONTACT"
+      },
+      en: {
+        kicker_role: "Data scientist",
+        kicker_field: "Education & labour market",
+        title: "Dashboards on the Dutch education market",
+        lede: "At NIDAP I build open dashboards for universities, colleges and policy makers: where students enrol, how a programme compares to similar ones, and what the labour market asks for. These four are public. Try them below.",
+        f_dash: "public dashboards",
+        f_levels_n: "hbo + wo",
+        f_levels: "all higher education",
+        f_regions: "labour-market regions",
+        f_src_n: "DUO",
+        f_src: "+ Jobfeed vacancy data",
+        s1: "The dashboards",
+        t_spreiding: "Regional spread",
+        t_vergelijken: "Compare intake",
+        t_trends: "Intake trends",
+        t_engels: "English-language vacancies",
+        d_spreiding: "Where in the Netherlands are programmes offered, and how many students do they draw? Pick categories, form (full-time, part-time, dual) and type (associate degree, bachelor, master), by province or labour-market region.",
+        d_vergelijken: "Pick an institution and a programme, and see how its intake compares to similar programmes and the national trend.",
+        d_trends: "Build your own chart of intake trends: pick programme categories, hbo and/or wo, and the type of programme.",
+        d_engels: "How often are vacancies for graduates written in English? Per occupational group, at hbo and wo level.",
+        src_duo: "source: DUO open data",
+        src_duo_cat: "source: DUO open data · NIDAP classification",
+        src_jobfeed: "source: Jobfeed",
+        open_full: "Open full screen ↗",
+        loading: "loading…",
+        s2: "Behind them",
+        s2_p1: "Programme names in public data are messy: the same field of study goes by dozens of names. Every hbo and wo programme is therefore sorted into NIDAP categories, so you can compare like with like across institutions, regions and years.",
+        s2_p2: "The dashboards are small, fast web pages without a BI platform behind them, so they load anywhere and embed in any site, including this one.",
+        more: "More on nidap.com ↗",
+        pill_home: "HOME",
+        pill_back: "DATA",
+        pill_contact: "CONTACT"
       }
+    };
 
+    var DASHBOARDS = {
+      spreiding:   { url: "https://tools.nidap.com/Spreiding/Regio_visualisatie.html",        title: "t_spreiding",   desc: "d_spreiding",   src: "src_duo_cat" },
+      vergelijken: { url: "https://tools.nidap.com/Kerncijfers/Kerncijfers_dashboard.html",   title: "t_vergelijken", desc: "d_vergelijken", src: "src_duo" },
+      trends:      { url: "https://tools.nidap.com/Instroom/Instroomcijfers_HO.html",         title: "t_trends",      desc: "d_trends",      src: "src_duo_cat" },
+      engels:      { url: "https://tools.nidap.com/Engelstalig/Engelstalige%20dashboard.html", title: "t_engels",      desc: "d_engels",      src: "src_jobfeed" }
+    };
 
-      var initial = localStorage.getItem("yagel_lang") || "en";
-      applyLang(initial);
+    var currentLang = localStorage.getItem("yagel_lang") || "en";
+    var currentDash = null;
+    var frames = {};
+
+    function t(key){ return (dict[currentLang] || dict.en)[key] || key; }
+
+    function renderInfo(){
+      var d = DASHBOARDS[currentDash];
+      if(!d) return;
+      document.getElementById("dash-title").textContent = t(d.title);
+      document.getElementById("dash-desc").textContent = t(d.desc);
+      document.getElementById("dash-src").textContent = t(d.src);
+      document.getElementById("dash-open").href = d.url;
+      document.getElementById("dash-url").textContent = decodeURI(d.url.replace("https://", ""));
+      document.getElementById("dash-stage").setAttribute("data-loading", t("loading"));
+    }
+
+    /* één iframe per dashboard, pas aangemaakt als je de tab opent; daarna blijft hij bewaard */
+    function showDash(key, pushHash){
+      if(!DASHBOARDS[key]) key = "spreiding";
+      currentDash = key;
+
+      document.querySelectorAll(".dash-tab").forEach(function(btn){
+        var on = btn.getAttribute("data-dash") === key;
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+        btn.tabIndex = on ? 0 : -1;
+      });
+      document.getElementById("dash-panel").setAttribute("aria-labelledby", "tab-" + key);
+
+      var stage = document.getElementById("dash-stage");
+      if(!frames[key]){
+        var f = document.createElement("iframe");
+        f.className = "dash-frame";
+        f.src = DASHBOARDS[key].url;
+        f.title = "NIDAP – " + t(DASHBOARDS[key].title);
+        f.referrerPolicy = "no-referrer";
+        f.setAttribute("allowfullscreen", "");
+        stage.appendChild(f);
+        frames[key] = f;
+      }
+      Object.keys(frames).forEach(function(k){ frames[k].hidden = (k !== key); });
+
+      renderInfo();
+      if(pushHash) history.replaceState(null, "", "#" + key);
+    }
+
+    document.querySelectorAll(".dash-tab").forEach(function(btn, i, all){
+      btn.addEventListener("click", function(){ showDash(btn.getAttribute("data-dash"), true); });
+      btn.addEventListener("keydown", function(e){
+        var dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if(!dir) return;
+        var next = all[(i + dir + all.length) % all.length];
+        next.focus();
+        showDash(next.getAttribute("data-dash"), true);
+      });
+    });
+
+    /* Spreiding-dashboard meldt zelf zijn hoogte */
+    window.addEventListener("message", function(event){
+      if(event.origin !== "https://tools.nidap.com") return;
+      if(!event.data || event.data.type !== "nidap-spreiding-height") return;
+      if(frames.spreiding && event.data.height > 300){
+        frames.spreiding.style.height = event.data.height + "px";
+      }
+    });
+
+    /* language */
+    function applyLang(lang){
+      currentLang = dict[lang] ? lang : "en";
+      var pack = dict[currentLang];
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.setAttribute("data-lang", currentLang);
+
+      document.querySelectorAll("[data-i18n]").forEach(function(el){
+        var key = el.getAttribute("data-i18n");
+        if(pack[key]) el.textContent = pack[key];
+      });
 
       document.querySelectorAll(".lang-btn").forEach(function(btn){
-        btn.addEventListener("click", function(){
-          applyLang(btn.getAttribute("data-lang"));
-        });
+        btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === currentLang ? "true" : "false");
       });
-    })();
+
+      localStorage.setItem("yagel_lang", currentLang);
+      renderInfo();
+    }
+
+    applyLang(currentLang);
+    showDash(location.hash.replace("#", ""), false);
+
+    document.querySelectorAll(".lang-btn").forEach(function(btn){
+      btn.addEventListener("click", function(){ applyLang(btn.getAttribute("data-lang")); });
+    });
   </script>
 </body>
 </html>

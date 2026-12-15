@@ -26,6 +26,12 @@
       justify-content: center;
     }
 
+    /* veldschema-tegel: svg in plaats van foto */
+    .pitch-tile{
+      display: block;
+      height: auto;
+    }
+
     @media (max-width: 900px){
       main.grid.data{
         grid-template-columns: repeat(2, 1fr);
@@ -58,7 +64,46 @@
     <main class="grid data" aria-label="Data sections">
       <a class="card tilt-1" href="ajax.html">
         <div>
-          <img src="images/data/ajax/football.webp" alt="" class="card-image" />
+          <!-- veldschema (zelfde tekening als op ajax.html, ingezoomd op het middenveld); lijnen volgen de tekstkleur -->
+          <svg class="card-image pitch-tile pitch-green" viewBox="170 -15 710 710" role="img" aria-label="Football pitch with three pass situations drawn as arrows">
+            <defs>
+              <marker id="ah-tile" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+              </marker>
+            </defs>
+            <rect x="0" y="136" width="1050" height="136" fill="currentColor" opacity="0.06"/>
+            <rect x="0" y="408" width="1050" height="136" fill="currentColor" opacity="0.06"/>
+            <g fill="none" stroke="currentColor" stroke-width="2.5">
+              <rect x="0" y="0" width="1050" height="680"/>
+              <line x1="525" y1="0" x2="525" y2="680"/>
+              <circle cx="525" cy="340" r="91.5"/>
+              <rect x="0" y="138.4" width="165" height="403.2"/>
+              <rect x="885" y="138.4" width="165" height="403.2"/>
+            </g>
+            <g stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 8" opacity="0.55">
+              <line x1="350" y1="0" x2="350" y2="680"/>
+              <line x1="700" y1="0" x2="700" y2="680"/>
+            </g>
+            <g fill="none" stroke="currentColor" stroke-width="2" opacity="0.4">
+              <circle cx="230" cy="100" r="10"/><circle cx="215" cy="265" r="10"/>
+              <circle cx="215" cy="415" r="10"/><circle cx="230" cy="580" r="10"/>
+              <circle cx="420" cy="205" r="10"/><circle cx="395" cy="340" r="10"/><circle cx="420" cy="475" r="10"/>
+              <circle cx="660" cy="95" r="10"/><circle cx="720" cy="340" r="10"/><circle cx="660" cy="585" r="10"/>
+            </g>
+            <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+              <path d="M215 415 Q 300 520 410 470" marker-end="url(#ah-tile)"/>
+              <path d="M408 336 Q 557 285 705 335" stroke-dasharray="16 10" marker-end="url(#ah-tile)"/>
+              <path d="M423 461 Q 470 230 647 104" stroke-dasharray="1 11" stroke-width="6" marker-end="url(#ah-tile)"/>
+            </g>
+            <g font-family="Space Grotesk, sans-serif" font-weight="700" font-size="26" text-anchor="middle">
+              <circle cx="478" cy="448" r="21" fill="currentColor"/>
+              <text x="478" y="457" fill="var(--pitch-bg)">A</text>
+              <circle cx="355" cy="295" r="21" fill="currentColor"/>
+              <text x="355" y="304" fill="var(--pitch-bg)">B</text>
+              <circle cx="300" cy="510" r="21" fill="currentColor"/>
+              <text x="300" y="519" fill="var(--pitch-bg)">C</text>
+            </g>
+          </svg>
           <div class="label" data-i18n="ajax_label">AFC AJAX</div>
           <div class="meta" data-i18n="ajax_meta">researching player movement in football passes</div>
         </div>
@@ -68,7 +113,7 @@
         <div>
           <img src="images/data/nidap/spreiding.webp" alt="" class="card-image" />
           <div class="label" data-i18n="nidap_label">NIDAP</div>
-          <div class="meta" data-i18n="nidap_meta">data on the educational market</div>
+          <div class="meta" data-i18n="nidap_meta">four live dashboards on the educational market</div>
         </div>
       </a>
 
@@ -100,7 +145,7 @@
           ajax_label: "AFC AJAX",
           ajax_meta: "onderzoek naar spelerbeweging tijdens passes",
           nidap_label: "NIDAP",
-          nidap_meta: "data over de onderwijsmarkt",
+          nidap_meta: "vier live dashboards over de onderwijsmarkt",
           studies_label: "COMPUTATIONAL SCIENCE",
           studies_meta: "modellen gebouwd op de universiteit",
           pill_home: "HOME",
@@ -111,7 +156,7 @@
           ajax_label: "AFC AJAX",
           ajax_meta: "researching player movement in football passes",
           nidap_label: "NIDAP",
-          nidap_meta: "data analyses on the educational market",
+          nidap_meta: "four live dashboards on the educational market",
           studies_label: "COMPUTATIONAL SCIENCE",
           studies_meta: "data models created at the university",
           pill_home: "HOME",

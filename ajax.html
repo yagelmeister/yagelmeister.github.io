@@ -12,176 +12,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>yagel.nl – ajax</title>
-  <meta name="description" content="AFC Ajax – onderzoek/publicatie (PDF)." />
+  <meta name="description" content="AFC Ajax: how attacking players move during a pass. Research on tracking and event data from three Eredivisie seasons." />
 
-  <!-- shared styling -->
   <link rel="stylesheet" href="styling.css" />
 
-  <!-- fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap"
     rel="stylesheet"
   />
-
-  <style>
-    /* page-specific: intro + PDF embed container (same “card/paper” feel) */
-    .content{
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .intro{
-      border: 1.5px solid var(--line);
-      border-radius: 12px 4px 12px 4px;
-      padding: 18px 18px 16px;
-      background: var(--card);
-      position: relative;
-    }
-    .intro::after{
-      content:"";
-      position:absolute;
-      inset: 6px -6px -6px 6px;
-      border: 1px solid var(--line);
-      border-radius: 12px 4px 12px 4px;
-      opacity: 0.16;
-      pointer-events:none;
-    }
-
-    .intro-title{
-      font-family: var(--font-head);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-size: 18px;
-      margin: 0 0 10px 0;
-    }
-
-    .intro-text{
-      margin: 0;
-      font-size: 12px;
-      line-height: 1.7;
-      color: var(--muted);
-      font-family: var(--font-mono);
-      letter-spacing: 0.02em;
-      white-space: pre-line;
-    }
-
-    .pdf-wrap{
-      border: 1.5px solid var(--line);
-      border-radius: 12px 4px 12px 4px;
-      overflow: hidden;
-      background: var(--card);
-      position: relative;
-    }
-    .pdf-wrap::after{
-      content:"";
-      position:absolute;
-      inset: 6px -6px -6px 6px;
-      border: 1px solid var(--line);
-      border-radius: 12px 4px 12px 4px;
-      opacity: 0.16;
-      pointer-events:none;
-    }
-
-    .pdf-preview{
-      position: relative;
-      min-height: min(72vh, 820px);
-      background: #0d0d0d;
-      display: flex;
-      align-items: flex-end;
-    }
-
-    .pdf-preview[hidden],
-    .pdf-frame[hidden]{
-      display: none;
-    }
-
-    .pdf-preview img{
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .pdf-preview::before{
-      content:"";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, rgba(9,9,9,0.08) 0%, rgba(9,9,9,0.72) 100%);
-      pointer-events: none;
-    }
-
-    .pdf-preview-copy{
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-      max-width: 460px;
-      padding: 18px;
-      color: #fff;
-    }
-
-    .pdf-preview-copy p{
-      margin: 0;
-      font-size: 12px;
-      line-height: 1.7;
-      font-family: var(--font-mono);
-      letter-spacing: 0.02em;
-    }
-
-    .pdf-load-btn{
-      border: 1.5px solid rgba(255,255,255,0.88);
-      border-radius: 999px;
-      padding: 9px 14px;
-      background: rgba(255,255,255,0.12);
-      color: #fff;
-      font: inherit;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      backdrop-filter: blur(4px);
-    }
-
-    .pdf-load-btn:hover{
-      background: rgba(255,255,255,0.2);
-    }
-
-    .pdf-frame{
-      width: 100%;
-      height: 90vh;
-      border: 0;
-      display: block;
-      background: transparent;
-    }
-
-    .pdf-fallback{
-      padding: 14px 16px 16px;
-      border-top: 1px solid var(--softline);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--muted);
-      letter-spacing: 0.02em;
-    }
-    .pdf-fallback a{
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    @media (max-width: 760px){
-      .pdf-frame{ height: 72vh; }
-    }
-  </style>
 </head>
 
 <body>
@@ -199,29 +39,167 @@
       <div class="rule"></div>
     </header>
 
-    <main class="content" aria-label="Ajax project">
-      <section class="intro">
-        <h1 class="intro-title" data-i18n="title">AFC Ajax</h1>
-        <p class="intro-text" data-i18n="intro">
-In dit project onderzocht ik beweging en passing patronen in professioneel voetbal.
-De output is deze publicatie, waarin ik de methode en bevindingen uitwerk.
+    <main class="case" aria-labelledby="case-title">
+
+      <!-- kop -->
+      <section>
+        <p class="kicker">
+          <span>AFC Ajax</span>
+          <span data-i18n="kicker_dept">Science department</span>
+          <span>2021 – 2022</span>
         </p>
+        <h1 class="case-title" id="case-title" data-i18n="title">How attacking players move during a pass</h1>
+        <p class="lede" data-i18n="lede">At Ajax I combined tracking data and event data from three Eredivisie seasons to find out which simple cues players follow while the ball is travelling, and whether the best teams follow them better.</p>
+        <p class="byline" data-i18n="byline">with M. Bruinsma (AFC Ajax) and D. Sumpter (Uppsala University)</p>
       </section>
 
-      <section class="pdf-wrap" aria-label="Publicatie PDF">
-        <div class="pdf-preview" id="pdfPreview">
-          <img src="images/data/ajax/football.webp" alt="" decoding="async" />
-          <div class="pdf-preview-copy">
-            <button class="pdf-load-btn" id="pdfLoad" type="button" data-i18n="open_inline">Open publication</button>
-            <p data-i18n="pdf_note">The PDF loads inline only when you open it, so this page stays light at first.</p>
+      <!-- kerncijfers -->
+      <dl class="facts">
+        <div class="fact"><dd>3</dd><dt data-i18n="f_seasons">Eredivisie seasons</dt></div>
+        <div class="fact"><dd>269</dd><dt data-i18n="f_matches">matches</dt></div>
+        <div class="fact"><dd data-i18n="f_passes_n">31,586</dd><dt data-i18n="f_passes">passes analysed</dt></div>
+        <div class="fact"><dd>25&nbsp;Hz</dd><dt data-i18n="f_hz">player tracking</dt></div>
+      </dl>
+
+      <!-- 01 vraag -->
+      <section class="sec">
+        <h2 class="sec-label"><b>01</b><span data-i18n="s1">Question</span></h2>
+        <div class="sec-body">
+          <blockquote class="quote">
+            <p>“…there are only a few people who can say what needs to be done to make it play better.”</p>
+            <cite>Johan Cruijff</cite>
+          </blockquote>
+          <p style="margin-top:28px" data-i18n="s1_p1">Machine-learning models can already predict where players will be a second from now. What they don't tell you is why. Which cues do players actually follow during a pass? And do winning teams move differently from the rest?</p>
+        </div>
+      </section>
+
+      <!-- 02 aanpak -->
+      <section class="sec">
+        <h2 class="sec-label"><b>02</b><span data-i18n="s2">Approach</span></h2>
+        <div class="sec-body">
+          <p data-i18n="s2_p1">Tracking data, the position of all 22 players 25 times a second, is precise but has no context. Event data (who passes to whom) has the context, but can be off by seconds or metres. I wrote an algorithm that lines the two up, which worked for about 70% of the matches.</p>
+          <p data-i18n="s2_p2">I then treated every player as a self-propelled particle, the same method used to study schools of fish and crowds of people, and measured how strongly each cue steers their movement: teammates, opponents and the ball. Passes were split into three situations, chosen together with Ajax:</p>
+
+          <figure class="pitch" aria-labelledby="pitch-cap">
+            <svg class="pitch-green" viewBox="-40 -64 1130 810" role="img" aria-label="Football pitch with the three pass situations drawn as arrows">
+              <defs>
+                <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+                </marker>
+              </defs>
+
+              <!-- half-spaces (lane 2 en 4) -->
+              <rect x="0" y="136" width="1050" height="136" fill="currentColor" opacity="0.06"/>
+              <rect x="0" y="408" width="1050" height="136" fill="currentColor" opacity="0.06"/>
+
+              <!-- veld -->
+              <g fill="none" stroke="currentColor" stroke-width="2.5">
+                <rect x="0" y="0" width="1050" height="680"/>
+                <line x1="525" y1="0" x2="525" y2="680"/>
+                <circle cx="525" cy="340" r="91.5"/>
+                <rect x="0" y="138.4" width="165" height="403.2"/>
+                <rect x="885" y="138.4" width="165" height="403.2"/>
+                <rect x="0" y="248.4" width="55" height="183.2"/>
+                <rect x="995" y="248.4" width="55" height="183.2"/>
+              </g>
+
+              <!-- derden -->
+              <g stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 8" opacity="0.55">
+                <line x1="350" y1="0" x2="350" y2="680"/>
+                <line x1="700" y1="0" x2="700" y2="680"/>
+              </g>
+              <g font-family="IBM Plex Mono, monospace" font-size="22" fill="currentColor" opacity="0.6" text-anchor="middle" letter-spacing="1.5">
+                <text x="175" y="-14" data-i18n="p_third1">FIRST THIRD</text>
+                <text x="525" y="-14" data-i18n="p_third2">SECOND THIRD</text>
+                <text x="875" y="-14" data-i18n="p_third3">FINAL THIRD</text>
+                <text x="1030" y="128" text-anchor="end" font-size="17" data-i18n="p_half">half-space</text>
+                <text x="1030" y="400" text-anchor="end" font-size="17" data-i18n="p_half">half-space</text>
+              </g>
+
+              <!-- spelers (4-3-3), aanvallend naar rechts -->
+              <g fill="none" stroke="currentColor" stroke-width="2" opacity="0.4">
+                <circle cx="60" cy="340" r="10"/>
+                <circle cx="230" cy="100" r="10"/><circle cx="215" cy="265" r="10"/>
+                <circle cx="215" cy="415" r="10"/><circle cx="230" cy="580" r="10"/>
+                <circle cx="420" cy="205" r="10"/><circle cx="395" cy="340" r="10"/><circle cx="420" cy="475" r="10"/>
+                <circle cx="660" cy="95" r="10"/><circle cx="720" cy="340" r="10"/><circle cx="660" cy="585" r="10"/>
+              </g>
+
+              <!-- passes -->
+              <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+                <path d="M215 415 Q 300 520 410 470" marker-end="url(#ah)"/>
+                <path d="M408 336 Q 557 285 705 335" stroke-dasharray="16 10" marker-end="url(#ah)"/>
+                <path d="M423 461 Q 470 230 647 104" stroke-dasharray="1 11" stroke-width="6" marker-end="url(#ah)"/>
+              </g>
+
+              <!-- markers A B C -->
+              <g font-family="Space Grotesk, sans-serif" font-weight="700" font-size="26" text-anchor="middle">
+                <circle cx="478" cy="448" r="21" fill="currentColor"/>
+                <text x="478" y="457" fill="var(--pitch-bg)">A</text>
+                <circle cx="355" cy="295" r="21" fill="currentColor"/>
+                <text x="355" y="304" fill="var(--pitch-bg)">B</text>
+                <circle cx="300" cy="510" r="21" fill="currentColor"/>
+                <text x="300" y="519" fill="var(--pitch-bg)">C</text>
+              </g>
+
+              <text x="1050" y="712" font-family="IBM Plex Mono, monospace" font-size="18" fill="currentColor" opacity="0.6" text-anchor="end" letter-spacing="1.5" data-i18n="p_attack">ATTACKING DIRECTION →</text>
+            </svg>
+            <ul class="pitch-legend" id="pitch-cap">
+              <li><span class="key dot"></span><b data-i18n="l_a">A · switch of play</b><span data-i18n="l_a_t">697 passes across both half-spaces</span></li>
+              <li><span class="key dash"></span><b data-i18n="l_b">B · into final third</b><span data-i18n="l_b_t">14,713 passes from the first or second third</span></li>
+              <li><span class="key"></span><b data-i18n="l_c">C · first to second third</b><span data-i18n="l_c_t">16,176 passes building up play</span></li>
+            </ul>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 03 bevindingen -->
+      <section class="sec">
+        <h2 class="sec-label"><b>03</b><span data-i18n="s3">Findings</span></h2>
+        <div class="sec-body">
+          <ol class="findings">
+            <li><span data-i18n-html="r1"><strong>Players follow the ball.</strong> Most changes of direction can be predicted from just two things: where the pass is going, and where the team's average position is.</span></li>
+            <li><span data-i18n-html="r2"><strong>Positions matter more than speed.</strong> Players react to where others are, much more than to where others are heading.</span></li>
+            <li><span data-i18n-html="r3"><strong>Simple holds up.</strong> This small, explainable model is as accurate as machine-learning alternatives (GAM and XGBoost).</span></li>
+            <li><span data-i18n-html="r4"><strong>Top teams are not more predictable.</strong> At first they seem to be, but that is because they pass faster. Corrected for pass duration, the difference disappears.</span></li>
+            <li><span data-i18n-html="r5"><strong>Specialists stand out.</strong> Players who move against the prediction are flagged automatically, which reveals specialised roles in a team.</span></li>
+          </ol>
+
+          <div class="fig-grid">
+            <figure class="fig">
+              <div class="fig-media crop zoom">
+                <img src="images/data/ajax/passes_ajax.webp" alt="Pass network of Ajax against Real Madrid: players as nodes, passes between them as arrows" loading="lazy" decoding="async" />
+              </div>
+              <figcaption data-i18n-html="fig1"><b>Pass network.</b> Ajax – Real Madrid (1–2), Champions League, 13 Feb 2019. Who passes to whom.</figcaption>
+            </figure>
+            <figure class="fig">
+              <div class="fig-media crop">
+                <img src="images/data/ajax/ajax heatmap parameters.webp" alt="Heatmap of the variance in model predictions for different parameter values" loading="lazy" decoding="async" style="background:#fff" />
+              </div>
+              <figcaption data-i18n-html="fig2"><b>Parameter sweep.</b> How much the predictions vary across two model parameters: ball orientation (θ<sub>ball</sub>) and f<sub>0</sub>.</figcaption>
+            </figure>
           </div>
         </div>
+      </section>
 
-        <iframe class="pdf-frame" id="pdfFrame" title="Ajax publication PDF" hidden loading="lazy"></iframe>
-
-        <div class="pdf-fallback">
-          <span data-i18n="fallback">Liever meteen het volledige bestand?</span>
-          <a id="pdfDownload" href="#" download data-i18n="download">Download PDF</a>
+      <!-- 04 documenten -->
+      <section class="sec">
+        <h2 class="sec-label"><b>04</b><span data-i18n="s4">Read more</span></h2>
+        <div class="sec-body">
+          <div class="docs">
+            <a class="card doc tilt-1" href="images/data/ajax/publication.pdf" target="_blank" rel="noopener">
+              <span class="doc-type" data-i18n="d1_type">Paper · draft manuscript · 2022</span>
+              <span class="label">Pass dynamics in the collective motion of attacking football players</span>
+              <span class="meta" data-i18n="d1_meta">The research on this page: data, method and results. 8 pages.</span>
+              <span class="doc-go" data-i18n="d1_go">Open PDF (42 MB) ↗</span>
+            </a>
+            <a class="card doc tilt-2" href="images/data/ajax/thesis.pdf" target="_blank" rel="noopener">
+              <span class="doc-type" data-i18n="d2_type">Master thesis · University of Amsterdam · 2021</span>
+              <span class="label">Simulating the pass after the pass</span>
+              <span class="meta" data-i18n="d2_meta">Where it started: scoring passes the way a chess computer scores moves, by simulating what happens next. 88 pages.</span>
+              <span class="doc-go" data-i18n="d2_go">Open PDF (14 MB) ↗</span>
+            </a>
+          </div>
         </div>
       </section>
     </main>
@@ -234,37 +212,6 @@ De output is deze publicatie, waarin ik de methode en bevindingen uitwerk.
   </div>
 
   <script>
-    /* set PDF path once */
-    (function(){
-      var PDF_FILE = "images/data/ajax/publication.pdf";
-      var PDF_INLINE_SRC = PDF_FILE + "#page=1&view=FitH";
-
-      var frame = document.getElementById("pdfFrame");
-      var preview = document.getElementById("pdfPreview");
-      var trigger = document.getElementById("pdfLoad");
-      var dl = document.getElementById("pdfDownload");
-
-      function loadPdf(){
-        if(!frame) return;
-        if(!frame.getAttribute("src")){
-          frame.src = PDF_INLINE_SRC;
-        }
-        frame.hidden = false;
-        if(preview) preview.hidden = true;
-        if(trigger) trigger.setAttribute("aria-expanded", "true");
-      }
-
-      if(trigger){
-        trigger.setAttribute("aria-controls", "pdfFrame");
-        trigger.setAttribute("aria-expanded", "false");
-        trigger.addEventListener("click", loadPdf);
-      }
-
-      if(dl) dl.href = PDF_FILE;
-    })();
-  </script>
-
-  <script>
     /* theme */
     (function(){
       var savedTheme = localStorage.getItem("theme");
@@ -275,27 +222,91 @@ De output is deze publicatie, waarin ik de methode en bevindingen uitwerk.
     (function(){
       var dict = {
         nl: {
-          name: "YA'GEL SCHOONDERBEEK",
-          title: "AFC Ajax",
-          intro:
-"In dit project onderzocht ik beweging en passing patronen in professioneel voetbal.\nDe output is deze publicatie, waarin ik de methode en bevindingen uitwerk.",
-          open_inline: "Open publicatie",
-          pdf_note: "De PDF wordt pas inline geladen als je hem opent, zodat de pagina eerst licht blijft.",
-          fallback: "Liever meteen het volledige bestand?",
-          download: "Download PDF",
+          kicker_dept: "Science-afdeling",
+          title: "Hoe aanvallers bewegen tijdens een pass",
+          lede: "Bij Ajax combineerde ik tracking- en eventdata van drie Eredivisie-seizoenen om uit te zoeken welke simpele signalen spelers volgen terwijl de bal onderweg is, en of de beste teams die beter volgen.",
+          byline: "samen met M. Bruinsma (AFC Ajax) en D. Sumpter (Uppsala University)",
+          f_seasons: "Eredivisie-seizoenen",
+          f_matches: "wedstrijden",
+          f_passes_n: "31.586",
+          f_passes: "passes geanalyseerd",
+          f_hz: "spelertracking",
+          s1: "Vraag",
+          s1_p1: "Machine-learningmodellen kunnen al voorspellen waar spelers over een seconde staan. Wat ze niet vertellen is waarom. Welke signalen volgen spelers eigenlijk tijdens een pass? En bewegen winnende teams anders dan de rest?",
+          s2: "Aanpak",
+          s2_p1: "Trackingdata, de positie van alle 22 spelers 25 keer per seconde, is nauwkeurig maar zonder context. Eventdata (wie passt naar wie) heeft die context wel, maar zit er soms seconden of meters naast. Ik schreef een algoritme dat de twee op elkaar legt; dat lukte voor zo'n 70% van de wedstrijden.",
+          s2_p2: "Daarna behandelde ik elke speler als een zelfaangedreven deeltje, dezelfde methode waarmee scholen vissen en mensenmenigtes worden onderzocht, en mat ik hoe sterk elk signaal de beweging stuurt: medespelers, tegenstanders en de bal. De passes zijn samen met Ajax in drie situaties verdeeld:",
+          p_third1: "EERSTE DERDE",
+          p_third2: "TWEEDE DERDE",
+          p_third3: "LAATSTE DERDE",
+          p_half: "halfruimte",
+          p_attack: "SPEELRICHTING →",
+          l_a: "A · switch of play",
+          l_a_t: "697 passes over beide halfruimtes",
+          l_b: "B · naar laatste derde",
+          l_b_t: "14.713 passes vanuit het eerste of tweede derde",
+          l_c: "C · eerste naar tweede derde",
+          l_c_t: "16.176 passes in de opbouw",
+          s3: "Bevindingen",
+          r1: "<strong>Spelers volgen de bal.</strong> De meeste richtingsveranderingen zijn te voorspellen uit maar twee dingen: waar de pass naartoe gaat, en waar het team gemiddeld staat.",
+          r2: "<strong>Positie weegt zwaarder dan snelheid.</strong> Spelers reageren op waar anderen staan, veel meer dan op waar anderen naartoe bewegen.",
+          r3: "<strong>Simpel houdt stand.</strong> Dit kleine, uitlegbare model is net zo nauwkeurig als machine-learningalternatieven (GAM en XGBoost).",
+          r4: "<strong>Topteams zijn niet voorspelbaarder.</strong> Eerst lijkt het van wel, maar dat komt doordat ze sneller passen. Gecorrigeerd voor de duur van de pass verdwijnt het verschil.",
+          r5: "<strong>Specialisten vallen op.</strong> Spelers die tegen de voorspelling in bewegen worden automatisch gevonden, en dat laat gespecialiseerde rollen in een team zien.",
+          fig1: "<b>Passnetwerk.</b> Ajax – Real Madrid (1–2), Champions League, 13 feb 2019. Wie passt naar wie.",
+          fig2: "<b>Parameterscan.</b> Hoeveel de voorspellingen variëren over twee modelparameters: balgerichtheid (θ<sub>ball</sub>) en f<sub>0</sub>.",
+          s4: "Verder lezen",
+          d1_type: "Paper · conceptversie · 2022",
+          d1_meta: "Het onderzoek op deze pagina: data, methode en resultaten. 8 pagina's.",
+          d1_go: "Open PDF (42 MB) ↗",
+          d2_type: "Masterscriptie · Universiteit van Amsterdam · 2021",
+          d2_meta: "Waar het begon: passes beoordelen zoals een schaakcomputer zetten beoordeelt, door te simuleren wat er daarna gebeurt. 88 pagina's.",
+          d2_go: "Open PDF (14 MB) ↗",
           pill_home: "HOME",
           pill_back: "DATA",
           pill_contact: "CONTACT"
         },
         en: {
-          name: "YA'GEL SCHOONDERBEEK",
-          title: "AFC Ajax",
-          intro:
-"In this project I studied movement and passing patterns in professional football.\nThe output is this publication, where I describe the method and findings.",
-          open_inline: "Open publication",
-          pdf_note: "The PDF loads inline only when you open it, so this page stays light at first.",
-          fallback: "Prefer the full file right away?",
-          download: "Download PDF",
+          kicker_dept: "Science department",
+          title: "How attacking players move during a pass",
+          lede: "At Ajax I combined tracking data and event data from three Eredivisie seasons to find out which simple cues players follow while the ball is travelling, and whether the best teams follow them better.",
+          byline: "with M. Bruinsma (AFC Ajax) and D. Sumpter (Uppsala University)",
+          f_seasons: "Eredivisie seasons",
+          f_matches: "matches",
+          f_passes_n: "31,586",
+          f_passes: "passes analysed",
+          f_hz: "player tracking",
+          s1: "Question",
+          s1_p1: "Machine-learning models can already predict where players will be a second from now. What they don't tell you is why. Which cues do players actually follow during a pass? And do winning teams move differently from the rest?",
+          s2: "Approach",
+          s2_p1: "Tracking data, the position of all 22 players 25 times a second, is precise but has no context. Event data (who passes to whom) has the context, but can be off by seconds or metres. I wrote an algorithm that lines the two up, which worked for about 70% of the matches.",
+          s2_p2: "I then treated every player as a self-propelled particle, the same method used to study schools of fish and crowds of people, and measured how strongly each cue steers their movement: teammates, opponents and the ball. Passes were split into three situations, chosen together with Ajax:",
+          p_third1: "FIRST THIRD",
+          p_third2: "SECOND THIRD",
+          p_third3: "FINAL THIRD",
+          p_half: "half-space",
+          p_attack: "ATTACKING DIRECTION →",
+          l_a: "A · switch of play",
+          l_a_t: "697 passes across both half-spaces",
+          l_b: "B · into final third",
+          l_b_t: "14,713 passes from the first or second third",
+          l_c: "C · first to second third",
+          l_c_t: "16,176 passes building up play",
+          s3: "Findings",
+          r1: "<strong>Players follow the ball.</strong> Most changes of direction can be predicted from just two things: where the pass is going, and where the team's average position is.",
+          r2: "<strong>Positions matter more than speed.</strong> Players react to where others are, much more than to where others are heading.",
+          r3: "<strong>Simple holds up.</strong> This small, explainable model is as accurate as machine-learning alternatives (GAM and XGBoost).",
+          r4: "<strong>Top teams are not more predictable.</strong> At first they seem to be, but that is because they pass faster. Corrected for pass duration, the difference disappears.",
+          r5: "<strong>Specialists stand out.</strong> Players who move against the prediction are flagged automatically, which reveals specialised roles in a team.",
+          fig1: "<b>Pass network.</b> Ajax – Real Madrid (1–2), Champions League, 13 Feb 2019. Who passes to whom.",
+          fig2: "<b>Parameter sweep.</b> How much the predictions vary across two model parameters: ball orientation (θ<sub>ball</sub>) and f<sub>0</sub>.",
+          s4: "Read more",
+          d1_type: "Paper · draft manuscript · 2022",
+          d1_meta: "The research on this page: data, method and results. 8 pages.",
+          d1_go: "Open PDF (42 MB) ↗",
+          d2_type: "Master thesis · University of Amsterdam · 2021",
+          d2_meta: "Where it started: scoring passes the way a chess computer scores moves, by simulating what happens next. 88 pages.",
+          d2_go: "Open PDF (14 MB) ↗",
           pill_home: "HOME",
           pill_back: "DATA",
           pill_contact: "CONTACT"
@@ -303,33 +314,29 @@ De output is deze publicatie, waarin ik de methode en bevindingen uitwerk.
       };
 
       function applyLang(lang){
-        var pack = dict[lang] || dict.nl;
+        var pack = dict[lang] || dict.en;
 
-        // DOM state (for CSS hooks)
         document.documentElement.lang = lang;
         document.documentElement.setAttribute("data-lang", lang);
 
-        // Text replacements
         document.querySelectorAll("[data-i18n]").forEach(function(el){
           var key = el.getAttribute("data-i18n");
           if(pack[key]) el.textContent = pack[key];
         });
-
-        // Toggle button state
-        document.querySelectorAll(".lang-btn").forEach(function(btn){
-          btn.setAttribute(
-            "aria-pressed",
-            btn.getAttribute("data-lang") === lang ? "true" : "false"
-          );
+        /* eigen teksten met <strong>/<b> */
+        document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+          var key = el.getAttribute("data-i18n-html");
+          if(pack[key]) el.innerHTML = pack[key];
         });
 
-        // Persistence across pages
+        document.querySelectorAll(".lang-btn").forEach(function(btn){
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === lang ? "true" : "false");
+        });
+
         localStorage.setItem("yagel_lang", lang);
       }
 
-
-      var initial = localStorage.getItem("yagel_lang") || "en";
-      applyLang(initial);
+      applyLang(localStorage.getItem("yagel_lang") || "en");
 
       document.querySelectorAll(".lang-btn").forEach(function(btn){
         btn.addEventListener("click", function(){
