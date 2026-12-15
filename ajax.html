@@ -80,7 +80,7 @@
           <p data-i18n="s2_p1">Tracking data, the position of all 22 players 25 times a second, is precise but has no context. Event data (who passes to whom) has the context, but can be off by seconds or metres. I wrote an algorithm that lines the two up, which worked for about 70% of the matches.</p>
           <p data-i18n="s2_p2">I then treated every player as a self-propelled particle, the same method used to study schools of fish and crowds of people, and measured how strongly each cue steers their movement: teammates, opponents and the ball. Passes were split into three situations, chosen together with Ajax:</p>
 
-          <figure class="pitch" aria-labelledby="pitch-cap">
+          <figure class="pitch tilt-3" aria-labelledby="pitch-cap">
             <svg class="pitch-green" viewBox="-40 -64 1130 810" role="img" aria-label="Football pitch with the three pass situations drawn as arrows">
               <defs>
                 <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -122,20 +122,20 @@
                 <circle cx="230" cy="100" r="10"/><circle cx="215" cy="265" r="10"/>
                 <circle cx="215" cy="415" r="10"/><circle cx="230" cy="580" r="10"/>
                 <circle cx="420" cy="205" r="10"/><circle cx="395" cy="340" r="10"/><circle cx="420" cy="475" r="10"/>
-                <circle cx="660" cy="95" r="10"/><circle cx="720" cy="340" r="10"/><circle cx="660" cy="585" r="10"/>
+                <circle cx="660" cy="95" r="10"/><circle cx="850" cy="340" r="10"/><circle cx="660" cy="585" r="10"/>
               </g>
 
               <!-- passes -->
               <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
                 <path d="M215 415 Q 300 520 410 470" marker-end="url(#ah)"/>
-                <path d="M408 336 Q 557 285 705 335" stroke-dasharray="16 10" marker-end="url(#ah)"/>
-                <path d="M423 461 Q 470 230 647 104" stroke-dasharray="1 11" stroke-width="6" marker-end="url(#ah)"/>
+                <path d="M408 336 Q 620 280 835 336" stroke-dasharray="16 10" marker-end="url(#ah)"/>
+                <path d="M654 572 Q 540 340 653 109" stroke-dasharray="1 11" stroke-width="6" marker-end="url(#ah)"/>
               </g>
 
               <!-- markers A B C -->
               <g font-family="Space Grotesk, sans-serif" font-weight="700" font-size="26" text-anchor="middle">
-                <circle cx="478" cy="448" r="21" fill="currentColor"/>
-                <text x="478" y="457" fill="var(--pitch-bg)">A</text>
+                <circle cx="690" cy="505" r="21" fill="currentColor"/>
+                <text x="690" y="514" fill="var(--pitch-bg)">A</text>
                 <circle cx="355" cy="295" r="21" fill="currentColor"/>
                 <text x="355" y="304" fill="var(--pitch-bg)">B</text>
                 <circle cx="300" cy="510" r="21" fill="currentColor"/>
@@ -166,13 +166,13 @@
           </ol>
 
           <div class="fig-grid">
-            <figure class="fig">
+            <figure class="fig tilt-2">
               <div class="fig-media crop zoom">
                 <img src="images/data/ajax/passes_ajax.webp" alt="Pass network of Ajax against Real Madrid: players as nodes, passes between them as arrows" loading="lazy" decoding="async" />
               </div>
               <figcaption data-i18n-html="fig1"><b>Pass network.</b> Ajax – Real Madrid (1–2), Champions League, 13 Feb 2019. Who passes to whom.</figcaption>
             </figure>
-            <figure class="fig">
+            <figure class="fig tilt-1">
               <div class="fig-media crop">
                 <img src="images/data/ajax/ajax heatmap parameters.webp" alt="Heatmap of the variance in model predictions for different parameter values" loading="lazy" decoding="async" style="background:#fff" />
               </div>

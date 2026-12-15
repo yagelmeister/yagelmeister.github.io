@@ -1054,3 +1054,53 @@ button.tag.tag-btn:hover{
   transform: scale(1.25);
   transform-origin: 40% 50%;
 }
+
+/* figuren en veldschema bewegen bij hover net als de kaarten (kook-pagina's) */
+.fig,
+.pitch svg{
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 160ms ease;
+}
+.fig:hover,
+.pitch:hover svg{
+  transform: translateY(-2px) rotate(var(--tilt, 0deg));
+}
+.fig::after{ transition: opacity 160ms ease; }
+.fig:hover::after{ opacity: 0.28; }
+@media (prefers-reduced-motion: reduce){
+  .fig, .pitch svg{ transition: none; }
+  .fig:hover, .pitch:hover svg{ transform: rotate(var(--tilt, 0deg)); }
+}
+
+/* dashboardvenster (nidap): zelfde hover-lift, maar zonder schuine stand
+   (een gedraaid iframe maakt de tekst in het dashboard wazig) */
+.window{ transition: transform 160ms ease; }
+.window:hover{ transform: translateY(-2px); }
+.window::after{ transition: opacity 160ms ease; }
+.window:hover::after{ opacity: 0.28; }
+@media (prefers-reduced-motion: reduce){
+  .window{ transition: none; }
+  .window:hover{ transform: none; }
+}
+
+/* kerncijfers en bevindingen (ajax): elk item komt los bij hover */
+.fact,
+.findings li{
+  transition: transform 160ms ease;
+}
+.fact dt,
+.findings li::before{
+  transition: color 160ms ease;
+}
+.fact:hover,
+.findings li:hover{
+  transform: translateY(-3px);
+}
+.fact:hover dt,
+.findings li:hover::before{
+  color: var(--fg);
+}
+@media (prefers-reduced-motion: reduce){
+  .fact, .findings li{ transition: none; }
+  .fact:hover, .findings li:hover{ transform: none; }
+}
