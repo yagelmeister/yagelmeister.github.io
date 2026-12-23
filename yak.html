@@ -19,7 +19,7 @@
   <!-- fonts (same as home) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,200..700&display=swap" rel="stylesheet">
 
   <style>
     /* keep everything in the home vibe; only add a mosaic layout + embed sizing */
@@ -69,7 +69,8 @@
       display:flex;
       flex-direction:column;
       padding: 0 0 0 12px;
-      font-family: var(--font-mono);
+      font-family: var(--font-meta);
+      font-weight: 400;
       text-transform: none;
     }
     .ext-top{
@@ -135,10 +136,11 @@
     /* description text */
     .desc{
       margin-top: 10px;
-      font-size: 12px;
+      font-size: 15px;
       line-height: 1.6;
       color: var(--muted);
-      font-family: var(--font-mono);
+      font-family: var(--font-meta);
+      font-weight: var(--weight-meta);
       letter-spacing: 0.02em;
       text-transform: none;
     }
@@ -219,16 +221,16 @@
     */
     var MIXES = [
       {
+        title: { nl: "Radio TNP — 25.09.2026", en: "Radio TNP — 25.09.2026" },
+        // desc:  { nl: "slow jams, groove en balearica", en: "slow jams, groove and balearica" },
+        tags:  ["drum focussed", "groove", "trancy angelic", "mid tempo"],
+        url:   "https://soundcloud.com/radiotemponaopara/yak-25092026",
+      },
+      {
         title: { nl: "Operator Radio — 19.12.2026", en: "Operator Radio — 19.12.2026" },
         // desc:  { nl: "slow jams, groove en balearica", en: "slow jams, groove and balearica" },
         tags:  ["progressive", "trance house", "afro-carribean club"],
         url:   "https://soundcloud.com/operator-radio/yak-19th-december-2026",
-      },
-      {
-        title: { nl: "Future Intel — 06.11.2026", en: "Future Intel — 06.11.2026" },
-        // desc:  { nl: "slow jams, groove en balearica", en: "slow jams, groove and balearica" },
-        tags:  ["bass", "afro-carribean club"],
-        url:   "https://soundcloud.com/future-intel/yak-future-intel-06-11-2026-18",
       },
       {
         title: { nl: "Echobox — 21.10.2026", en: "Echobox — 21.10.2026" },
@@ -239,16 +241,16 @@
         track: "yak #1",
       },
       {
-        title: { nl: "Radio TNP — 25.09.2026", en: "Radio TNP — 25.09.2026" },
-        // desc:  { nl: "slow jams, groove en balearica", en: "slow jams, groove and balearica" },
-        tags:  ["drum focussed", "groove", "trancy angelic", "mid tempo"],
-        url:   "https://soundcloud.com/radiotemponaopara/yak-25092026",
-      },
-      {
         title: { nl: "Radio Radio FM — 18.12.2025", en: "Radio Radio FM — 18.12.2025" },
         // desc:  { nl: "Progressive- en trance house.", en: "Progressive- en trance house." },
         tags:  ["progressive", "trance house"],
         url:   "https://soundcloud.com/radioradiofm/rrfm-o-yak-o-18-12-2025",
+      },
+      {
+        title: { nl: "Future Intel — 06.11.2026", en: "Future Intel — 06.11.2026" },
+        // desc:  { nl: "slow jams, groove en balearica", en: "slow jams, groove and balearica" },
+        tags:  ["bass", "afro-carribean club"],
+        url:   "https://soundcloud.com/future-intel/yak-future-intel-06-11-2026-18",
       },
       {
         title: { nl: "Radio TNP — 15.11.2024", en: "Radio TNP — 15.11.2024" },
