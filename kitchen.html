@@ -65,9 +65,11 @@
       document.documentElement.setAttribute("data-theme", savedTheme || "auto");
     })();
 
+    // titel: het stuk tussen [ ] linkt naar site (zie titelHtml in opmaak.js)
     var SETS = [
       {
-        title: { nl: "Bakkerij Mater", en: "Bakery Mater" },
+        title: { nl: "[Bakkerij Mater]", en: "[Bakery Mater]" },
+        site:  "https://bakkerijmater.nl/",
         desc:  { nl: "in 2026 hield ik me wekelijks bezig met het mengen, kneden, vouwen en vormen van zuurdesem deeg", en: "in 2026, i've been occupied weekly with mixing, kneading, folding and shaping sourdough" },
         photos: [
           "images/koken/keuken/mater/mater_nye.webp",
@@ -77,7 +79,8 @@
         ],
       },
       {
-        title: { nl: "Testtafel", en: "Testtafel" },
+        title: { nl: "[Testtafel]", en: "[Testtafel]" },
+        site:  "https://testtafel.nl/",
         desc:  { nl: "in 2025 stond ik wekelijks in de keuken van dit fine dining restaurant", en: "in 2025, i worked weekly in the kitchen of this fine dining restaurant" },
         photos: [
           "images/koken/keuken/testtafel/tt1.webp",
@@ -90,7 +93,8 @@
 
       },
       {
-        title: { nl: "De Sering", en: "De Sering" },
+        title: { nl: "[De Sering]", en: "[De Sering]" },
+        site:  "https://desering.org/",
         desc:  { nl: "in 2024 heb ik wekelijks voor deze volkskeuken gekookt", en: "in 2024, i cooked weekly for this community kitchen" },
         photos: [
           "images/koken/keuken/sering/sering1.webp",
@@ -103,7 +107,8 @@
 
       },
       {
-        title: { nl: "Marukin Ramen", en: "Marukin Ramen" },
+        title: { nl: "[Marukin Ramen]", en: "[Marukin Ramen]" },
+        site:  "http://maru-kin.co.jp/",
         desc:  { nl: "voor een paar maanden in 2025, heb ik in tokyo gyoza's en ramen deeg leren maken. af en toe ging kas mee", en: "for a few months in 2025, i learned how to make gyoza's and ramen dough in tokyo. sometimes, kas joined me" },
         photos: [
           "images/koken/keuken/japan ramen/ramen0.webp",
@@ -168,7 +173,7 @@
 
         card.innerHTML =
           '<div>' +
-            '<div class="label">' + escapeHtml(title) + '</div>' +
+            '<div class="label">' + titelHtml(title, s.site) + '</div>' +
             (desc ? '<div class="desc"></div>' : '') +
 
             '<div class="slider" data-slider-id="' + sliderId + '">' +

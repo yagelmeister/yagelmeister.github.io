@@ -215,6 +215,31 @@ header{
   white-space: pre-line;
 }
 
+/* titels met een link naar de plek of radio (zie titelHtml in opmaak.js) */
+.label .plek{
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.16em;
+  transition: text-decoration-color 160ms ease;
+}
+.label .plek:hover{ text-decoration-color: currentColor; }
+.label .plek:focus-visible{
+  outline: 2px solid var(--line);
+  outline-offset: 3px;
+}
+/* gerecht   bij   plek */
+.titel-delen{
+  display: block;
+  padding-left: 1.2em;
+  text-indent: -1.2em; /* past het niet op één regel, dan springt de rest in */
+}
+.titel-delen .bij{
+  margin: 0 0.6em;
+  color: var(--muted);
+}
+
 /* regels in beschrijvingen (zie opmaak.js) */
 .regel{ display: block; }
 .regel.lijst{

@@ -214,26 +214,42 @@
       Each item supports:
       - title: { nl: "...", en: "..." }
       - desc:  { nl: "...", en: "..." }  (optional)
+      - site: website of the radio, linked from the part of the title between [ ]
       - url: SoundCloud set/track url
       - link + source: for shows without an embeddable player; renders a
         player-style block that links out instead (e.g. link: "https://...", source: "echobox")
         with optional image (artwork) and track (title shown in the block)
     */
+    // websites van de radio's; het stuk tussen [ ] in een titel linkt hierheen
+    var RADIOS = {
+      tnp:         "https://tnp.live/",
+      operator:    "https://operator-radio.com/",
+      echobox:     "https://www.echobox.radio/",
+      radioradio:  "https://radioradio.radio/",
+      futureintel: "https://futureintelradio.com/",
+      studiok:     "https://studio-k.nu/",
+      slim:        "https://soundcloud.com/slimradio", // slim.radio is offline
+      radio80000:  "https://www.radio80k.de/"
+    };
+
     var MIXES = [
       {
-        title: { nl: "Radio TNP — 25.09.2026", en: "Radio TNP — 25.09.2026" },
+        title: { nl: "[Radio TNP] — 25.09.2026", en: "[Radio TNP] — 25.09.2026" },
+        site:  RADIOS.tnp,
         // desc:  { nl: "slow jams, groove en balearica", en: "slow jams, groove and balearica" },
         tags:  ["drum focussed", "groove", "trancy angelic", "mid tempo"],
         url:   "https://soundcloud.com/radiotemponaopara/yak-25092026",
       },
       {
-        title: { nl: "Operator Radio — 19.12.2026", en: "Operator Radio — 19.12.2026" },
+        title: { nl: "[Operator Radio] — 19.12.2026", en: "[Operator Radio] — 19.12.2026" },
+        site:  RADIOS.operator,
         // desc:  { nl: "slow jams, groove en balearica", en: "slow jams, groove and balearica" },
         tags:  ["progressive", "trance house", "afro-carribean club"],
         url:   "https://soundcloud.com/operator-radio/yak-19th-december-2026",
       },
       {
-        title: { nl: "Echobox — 21.10.2026", en: "Echobox — 21.10.2026" },
+        title: { nl: "[Echobox] — 21.10.2026", en: "[Echobox] — 21.10.2026" },
+        site:  RADIOS.echobox,
         tags:  ["trancy angelic", "float house"],
         link:  "https://www.echobox.radio/shows/yak",
         source: "echobox",
@@ -241,53 +257,62 @@
         track: "yak #1",
       },
       {
-        title: { nl: "Radio Radio FM — 18.12.2025", en: "Radio Radio FM — 18.12.2025" },
+        title: { nl: "[Radio Radio FM] — 18.12.2025", en: "[Radio Radio FM] — 18.12.2025" },
+        site:  RADIOS.radioradio,
         // desc:  { nl: "Progressive- en trance house.", en: "Progressive- en trance house." },
         tags:  ["progressive", "trance house"],
         url:   "https://soundcloud.com/radioradiofm/rrfm-o-yak-o-18-12-2025",
       },
       {
-        title: { nl: "Future Intel — 06.11.2026", en: "Future Intel — 06.11.2026" },
+        title: { nl: "[Future Intel] — 06.11.2026", en: "[Future Intel] — 06.11.2026" },
+        site:  RADIOS.futureintel,
         // desc:  { nl: "slow jams, groove en balearica", en: "slow jams, groove and balearica" },
         tags:  ["bass", "afro-carribean club"],
         url:   "https://soundcloud.com/future-intel/yak-future-intel-06-11-2026-18",
       },
       {
-        title: { nl: "Radio TNP — 15.11.2024", en: "Radio TNP — 15.11.2024" },
+        title: { nl: "[Radio TNP] — 15.11.2024", en: "[Radio TNP] — 15.11.2024" },
+        site:  RADIOS.tnp,
         // desc:  { nl: "slow jams, groove en balearica", en: "slow jams, groove and balearica" },
         tags:  ["slow jams", "groove", "balearica"],
         url:   "https://soundcloud.com/radiotemponaopara/yak-15-11-2024",
       },
       {
-        title: { nl: "Radio Radio FM — 22.01.2025", en: "Radio Radio FM — 22.01.2025" },
+        title: { nl: "[Radio Radio FM] — 22.01.2025", en: "[Radio Radio FM] — 22.01.2025" },
+        site:  RADIOS.radioradio,
         // desc:  { nl: "Progressive- en trance house.", en: "Progressive- en trance house." },
         tags:  ["progressive", "trance house"],
         url:   "https://soundcloud.com/radioradiofm/rrfm-yak-22-01-2025",
       },
       {
-        title: { nl: "Studio \\K — 26.01.2024", en: "Studio \\K — 26.01.2024" },
+        title: { nl: "[Studio \\K] — 26.01.2024", en: "[Studio \\K] — 26.01.2024" },
+        site:  RADIOS.studiok,
         // desc:  { nl: "Progressive- en 90s house", en: "Progressive- and 90s house" },
         tags:  ["progressive", "90s house"],
         url:   "https://soundcloud.com/ditisstudiok/yak-26012024",
       },
       {
-        title: { nl: "Slim Radio — 02.04.2024", en: "Slim Radio — 02.04.2024" },
+        title: { nl: "[Slim Radio] — 02.04.2024", en: "[Slim Radio] — 02.04.2024" },
+        site:  RADIOS.slim,
         tags:  ["dub", "slow jams", "mid tempo"],
         url:   "https://soundcloud.com/slimradio/floating-on-the-groove-with-yak-020424",
       },
       {
-        title: { nl: "Radio TNP — 03.09.2022", en: "Radio TNP — 03.09.2022" },
+        title: { nl: "[Radio TNP] — 03.09.2022", en: "[Radio TNP] — 03.09.2022" },
+        site:  RADIOS.tnp,
         // desc:  { nl: "World en funk; Mijn allereerste radio show :——)", en: "World and funk; My very first radio show :——)" },
         tags:  ["world", "groove", "radio debut"],
         url:   "https://soundcloud.com/radiotemponaopara/yak-03-09-2022",
       },
       {
-        title: { nl: "Slim Radio — 20.02.2024", en: "Slim Radio — 20.02.2024" },
+        title: { nl: "[Slim Radio] — 20.02.2024", en: "[Slim Radio] — 20.02.2024" },
+        site:  RADIOS.slim,
         tags:  ["dub", "ambient", "mid tempo"],
         url:   "https://soundcloud.com/slimradio/floating-on-the-groove-200224",
       },
       {
-        title: { nl: "Radio 80000 — 10.09.2024", en: "Radio 80000 — 10.09.2024" },
+        title: { nl: "[Radio 80000] — 10.09.2024", en: "[Radio 80000] — 10.09.2024" },
+        site:  RADIOS.radio80000,
         // desc:  { nl: "House en stampot bij de daklozenopvang", en: "House and 'stampot' at the homeless shelter" },
         tags:  ["90s house", "stampot"],
         url:   "https://soundcloud.com/radio80000/appetizer-w-yak-yagel-100924",
@@ -397,7 +422,7 @@
                       '<span class="ext-play" aria-hidden="true">▶</span>' +
                       '<div style="min-width:0">' +
                         '<div class="ext-source">' + escapeHtml(source) + '</div>' +
-                        '<div class="ext-track">' + escapeHtml(m.track || title) + '</div>' +
+                        '<div class="ext-track">' + escapeHtml(m.track || title.replace(/[\[\]]/g, "")) + '</div>' +
                       '</div>' +
                     '</div>' +
                     '<div class="ext-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>' +
@@ -413,7 +438,7 @@
 
           card.innerHTML =
             '<div>' +
-              '<div class="label">' + escapeHtml(title) + '</div>' +
+              '<div class="label">' + titelHtml(title, m.site) + '</div>' +
               (tags.length
                 ? '<div class="tags">' + tags.map(function(t){
                     return '<span class="tag">' + escapeHtml(t) + '</span>';

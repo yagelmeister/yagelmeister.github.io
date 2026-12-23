@@ -21,3 +21,26 @@ function opmaakTekst(el, tekst){
     witregel = false;
   });
 }
+
+// Titel van een blok als HTML:
+// - het stuk tussen [ ] wordt een link naar site
+// - "gerecht | bij | plek": het middelste woord krijgt ruimte aan beide kanten
+function titelHtml(titel, site){
+  function veilig(str){
+    return String(str)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+  }
+  function metLink(str){
+    return veilig(str).replace(/\[([^\]]+)\]/, function(_, naam){
+      return site
+        ? '<a class="plek" href="' + veilig(site) + '" target="_blank" rel="noopener">' + naam + '</a>'
+        : naam;
+    });
+  }
+  var delen = String(titel).split(" | ");
+  if(delen.length !== 3) return metLink(titel);
+  return '<span class="titel-delen">' + metLink(delen[0]) +
+    ' <span class="bij">' + veilig(delen[1]) + '</span> ' +
+    metLink(delen[2]) + '</span>';
+}

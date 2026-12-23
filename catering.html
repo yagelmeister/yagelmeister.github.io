@@ -40,7 +40,7 @@
 
         card.innerHTML =
           '<div>' +
-            '<div class="label">' + escapeHtml(title) + '</div>' +
+            '<div class="label">' + titelHtml(title, s.site) + '</div>' +
             (desc ? '<div class="desc"></div>' : '') +
 
             '<div class="slider" data-slider-id="' + sliderId + '">' +
@@ -151,9 +151,11 @@
       document.documentElement.setAttribute("data-theme", savedTheme || "auto");
     })();
 
+    // titel: "gerecht | bij | [plek]"; het stuk tussen [ ] linkt naar site (zie titelHtml in opmaak.js)
     var SETS = [
       {
-        title: { nl: "Snackbar bij Kas Keerweer", en: "Snackbar at Kas Keerweer" },
+        title: { nl: "Snackbar | bij | [Kas Keerweer]", en: "Snackbar | at | [Kas Keerweer]" },
+        site:  "https://www.kaskeerweer.nl/",
         desc:  {
           nl: "binnenkort - 4 feb!! een veganistische snackbar pop-up met hanne, delfi & miranda:\n- amandel kaassouflé\n- regenboog frietjes\n- paddestoelenkroket\n- walnoten-parelgortfrikandel",
           en: "soon - 4 feb!! a vegan snackbar pop-up with hanne, delfi & miranda:\n- almond kaassouflé\n- rainbow fries\n- mushroom croquette\n- walnut-pearl barley frikandel"
@@ -166,7 +168,8 @@
         ],
       },
       {
-        title: { nl: "Hot dogs at Mater", en: "Hot dogs at Mater" },
+        title: { nl: "Hot dogs | at | [Mater]", en: "Hot dogs | at | [Mater]" },
+        site:  "https://bakkerijmater.nl/",
         desc:  { nl: "een hot dog pop-up met huisgemaakte zuurkool, huisgemaakte ketchup en zelf gevulde worsten:\n- een inktvis chistorra-worst op een basis van mulato-, pasilla- en gochugaru pepers\n- een worst van koji-gefermenteerde wortel, getoaste walnoten, brood miso, tofu en nori",
                   en: "a hot dog pop-up with homemade sauerkraut, homemade ketchup and home filled sausages:\n- a squid chistorra-sausage on a base of mulato-, pasilla- en gochugaru peppers\n- a sausage of koji-fermented carrot, toasted walnuts, bread miso, tofu and nori" },
         photos: [
@@ -178,7 +181,8 @@
         ],
       },
       {
-        title: { nl: "Sandwiches bij Krafthaus opening", en: "Sandwiches at Krafthaus opening" },
+        title: { nl: "Sandwiches | bij | [Krafthaus] opening", en: "Sandwiches | at | [Krafthaus] opening" },
+        site:  "https://www.kraftundlicht.nl/",
         desc:  {
           nl: "een sandwich pop-up met dee:\n- sesamsaté tofu met gezuurde groenten\n- gerookte biet met geklopte feta en appelmoes",
           en: "a sandwich pop-up with dee:\n- sesame satay tofu with pickled veggies\n- smoked beet with whipped feta and apple mousse"
@@ -193,7 +197,8 @@
         ],
       },
       {
-        title: { nl: "Halloween at No Limits Art Castle", en: "Halloween at No Limits Art Castle" },
+        title: { nl: "Halloween | at | [No Limits Art Castle]", en: "Halloween | at | [No Limits Art Castle]" },
+        site:  "https://nolimitsartcastle.nl/",
         desc:  { nl: "een kleurrijk halloween dinér met delfi:\n- groene tapioca cracker, zwarte tapioca kaviaar\n- ajo blanco, roze bietenbrood\n- gestoomde rode kool, gele pilav, harissa yoghurt, gegrilde zwarte wortel\n- zwarte sesam pudding, witte mochi balletjes",
                   en: "a colourful halloween dinner with delfi:\n- green tapioca cracker, black tapioca caviar\n- ajo blanco, pink beetroot bread\n- steamed red cabbage, yellow pilav, harissa yoghurt, grilled black carrots\n- black sesame pudding, white mochi balls" },
         photos: [
@@ -203,7 +208,8 @@
         ],
       },
       {
-        title: { nl: "Asperge ramen bij bakkerij Mater ", en: "Aspergus ramen at bakery Mater" },
+        title: { nl: "Asperge ramen | bij | [bakkerij Mater]", en: "Aspergus ramen | at | [bakery Mater]" },
+        site:  "https://bakkerijmater.nl/",
         desc:  { nl: "een avond rondom witte asperge ramen:\n- brioche, miso boter, gezuurde groentesashimi\n- tempura van wildgeplukte bladeren\n- romige witte asperge ramen, rogge-miso, geblakerde ham, zure bloemen\n- rogge ijs, rogge crunch, aardbijen\n- kvass (gefermenteerde frisdrank op basis van brood)",
                   en: "a night centered around white aspergus ramen:\n- brioche, miso butter, pickled vegetable sashimi\n- tempura from wild harvested leaves\n- creamy white aspergus ramen, rye-miso, charred ham, sour flowers\n- rye ice cream, rye crunch, strawberries\n- kvass (fermented soda from a base of bread)" },
         photos: [
@@ -214,7 +220,8 @@
         ],
       },
       {
-        title: { nl: "Challah bij Oy Vey Festival", en: "Challah at Oy Vey Festival" },
+        title: { nl: "Challah | bij | [Oy Vey Festival]", en: "Challah | at | [Oy Vey Festival]" },
+        site:  "https://oyvey.nl/",
         desc:  { nl: "challah brood en babka samen met judith", en: "challah bread and babka together with judith" },
         photos: [
           "images/koken/catering/challah_babka/chal1-web.mp4",
@@ -226,7 +233,8 @@
         ],
       },
       {
-        title: { nl: "Saoto bij Sexylands expositie opening", en: "Saoto at Sexyland's exhibition opening" },
+        title: { nl: "Saoto | bij | [Sexylands] expositie opening", en: "Saoto | at | [Sexyland's] exhibition opening" },
+        site:  "https://sexyland.world/",
         desc:  { nl: "een vegan saoto soep met seitan samen met delfi", en: "a vegan saoto soup with seitan together with delfi" },
         photos: [
           "images/koken/catering/sexyland saoto/sexy1.webp",
@@ -238,7 +246,8 @@
         ],
       },
       {
-        title: { nl: "Worstenbroodjes bij de Nederlandse ambassade in Tokyo", en: "Worstenbroodjes at the Dutch embassy in Tokyo" },
+        title: { nl: "Worstenbroodjes | bij | [de Nederlandse ambassade in Tokyo]", en: "Worstenbroodjes | at | [the Dutch embassy in Tokyo]" },
+        site:  "https://www.netherlandsworldwide.nl/contact/embassies-consulates-general/japan/embassy-tokyo",
         desc:  { nl: "verse worstenbroodjes samen met kas voor het evenement rondom de tulpen reveal", en: "fresh worstenbroodjes (dutch sausage rolls) together with kas for the tulip reveal event" },
         photos: [
           "images/koken/catering/worstenbroodjes.webp",
@@ -250,7 +259,8 @@
         ],
       },
       {
-        title: { nl: "Shibaura House, Tokyo", en: "Shibaura House, Tokyo" },
+        title: { nl: "[Shibaura House], Tokyo", en: "[Shibaura House], Tokyo" },
+        site:  "https://shibaurahouse.jp/",
         desc:  { nl: "met roel, liz en kas tijdens een voorleesavond:\n - zoete aardappel gnocchi met peterselie pesto\n\nmet marie, sam en kas tijdens een muziekavond:\n- verse gazpacho\n- huisgemaakte worstenbroodjes\n- sinaasappel met knoflook", en: "with roel, liz en kas during a book reading:\n- sweet potato gnocchi with parsley pesto\n\nwith marie, sam en kas during an experimental music night:\n- fresh gazpacho\n- home-made dutch sausage rolls\n- garlic-infused orange slices" },
         photos: [
           "images/koken/catering/shibaura/shibaura1.webp",
@@ -265,7 +275,8 @@
         ],
       },
       {
-        title: { nl: "Greenpeace klimmers trainingsweekenden", en: "Greenpeace climbers training weekends" },
+        title: { nl: "[Greenpeace] klimmers trainingsweekenden", en: "[Greenpeace] climbers training weekends" },
+        site:  "https://www.greenpeace.org/nl/",
         desc:  { nl: "onder andere:\n- zuurdesem pita's met humus\n- boerenkool stamppot met gezoute oesterzwam\n- linzen tart", en: "amongst others:\n- sourdough pita's with humus\n- lentil tart\n- kale 'stamppot' with salted oyster mushrooms" },
         photos: [
           "images/koken/catering/greenpeace_1/greenpeace9.webp",
