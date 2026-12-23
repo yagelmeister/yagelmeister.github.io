@@ -239,7 +239,7 @@ header{
   text-indent: -0.6em; /* past het niet op één regel, dan springt de rest in */
 }
 .titel-delen .bij{
-  margin: 0 0.1em;
+  margin: 0 0.175em;
   color: var(--muted);
 }
 
