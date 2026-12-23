@@ -145,8 +145,6 @@ header{
   font-weight: 400;
   line-height: 1.2;
   font-size: clamp(29px, 3.6vw, 36px);
-  /* Marcellus heeft maar 1 dikte: een randje in de achtergrondkleur maakt de letters dunner */
-  -webkit-text-stroke: 0.4px var(--bg);
 }
 
 .name a{
@@ -210,7 +208,7 @@ header{
   font-weight: var(--weight-meta);
   color: var(--muted);
   margin-top: 5px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.35;
   letter-spacing: 0;
   text-transform: lowercase;
@@ -320,7 +318,7 @@ html[data-theme="night"] .pill:hover{
 /* description text used in radio/mps style pages */
 .desc{
   margin-top: 10px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.6;
   color: var(--muted);
   font-family: var(--font-meta);
@@ -1128,9 +1126,4 @@ button.tag.tag-btn:hover{
 @media (prefers-reduced-motion: reduce){
   .fact, .findings li{ transition: none; }
   .fact:hover, .findings li:hover{ transform: none; }
-}
-
-/* telefoon: 12px is daar te klein */
-@media (max-width: 760px){
-  .meta, .desc{ font-size: 13px; }
 }

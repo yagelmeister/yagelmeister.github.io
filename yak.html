@@ -136,7 +136,7 @@
     /* description text */
     .desc{
       margin-top: 10px;
-      font-size: 12px;
+      font-size: 14px;
       line-height: 1.6;
       color: var(--muted);
       font-family: var(--font-meta);
@@ -186,7 +186,6 @@
         <div class="card player tilt-2">
           <div>
             <div class="label">Filter</div>
-            <div class="meta">genres</div>
             <div class="tags" id="filters-root" aria-label="Filter sets"></div>
           </div>
         </div>
@@ -414,7 +413,6 @@
           card.innerHTML =
             '<div>' +
               '<div class="label">' + escapeHtml(title) + '</div>' +
-              '<div class="meta">' + escapeHtml(source) + '</div>' +
               (tags.length
                 ? '<div class="tags">' + tags.map(function(t){
                     return '<span class="tag">' + escapeHtml(t) + '</span>';
