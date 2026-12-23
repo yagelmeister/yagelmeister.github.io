@@ -15,6 +15,7 @@
 
   <!-- shared styling -->
   <link rel="stylesheet" href="styling.css" />
+  <script src="opmaak.js"></script>
 
   <!-- fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,7 +137,7 @@
         // Text replacements
         document.querySelectorAll("[data-i18n]").forEach(function(el){
           var key = el.getAttribute("data-i18n");
-          if(pack[key]) el.textContent = pack[key];
+          if(pack[key]) opmaakTekst(el, pack[key]);
         });
 
         // Toggle button state

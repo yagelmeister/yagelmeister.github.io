@@ -215,6 +215,14 @@ header{
   white-space: pre-line;
 }
 
+/* regels in beschrijvingen (zie opmaak.js) */
+.regel{ display: block; }
+.regel.lijst{
+  padding-left: 1.9em;
+  text-indent: -0.7em; /* vervolgregels lijnen uit met de tekst, niet met het streepje */
+}
+.regel.na-wit{ margin-top: 0.6em; }
+
 /* subtiele “offset border” als kunstzinnige twist */
 .card::after{
   content:"";

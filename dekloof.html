@@ -27,6 +27,7 @@ find images -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -i
   <meta name="description" content="meals for homeless people" />
 
   <link rel="stylesheet" href="styling.css" />
+  <script src="opmaak.js"></script>
   <script src="slider.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -303,7 +304,7 @@ find images -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -i
         card.innerHTML =
           '<div>' +
             '<div class="label">' + escapeHtml(title) + '</div>' +
-            (desc ? '<div class="desc">' + escapeHtml(desc) + '</div>' : '') +
+            (desc ? '<div class="desc"></div>' : '') +
 
             '<div class="slider" data-slider-id="' + sliderId + '">' +
               '<div class="slider-frame" aria-label="photo slider">' +
@@ -338,6 +339,8 @@ find images -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -i
             '</div>' +
 
           '</div>';
+
+        if(desc) opmaakTekst(card.querySelector(".desc"), desc);
 
         var isMobile = window.matchMedia("(max-width: 760px)").matches;
 
@@ -385,7 +388,7 @@ find images -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -i
         // Text replacements
         document.querySelectorAll("[data-i18n]").forEach(function(el){
           var key = el.getAttribute("data-i18n");
-          if(pack[key]) el.textContent = pack[key];
+          if(pack[key]) opmaakTekst(el, pack[key]);
         });
 
         // Toggle button state

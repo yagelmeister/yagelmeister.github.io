@@ -14,6 +14,7 @@
   <meta name="description" content="studio" />
 
   <link rel="stylesheet" href="styling.css" />
+  <script src="opmaak.js"></script>
   <script src="slider.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -139,7 +140,7 @@
         card.innerHTML =
           '<div>' +
             '<div class="label">' + escapeHtml(title) + '</div>' +
-            (desc ? '<div class="desc">' + escapeHtml(desc) + '</div>' : '') +
+            (desc ? '<div class="desc"></div>' : '') +
 
             '<div class="slider" data-slider-id="' + sliderId + '">' +
               '<div class="slider-frame" aria-label="photo slider">' +
@@ -174,6 +175,8 @@
             '</div>' +
 
           '</div>';
+
+        if(desc) opmaakTekst(card.querySelector(".desc"), desc);
         
         var isMobile = window.matchMedia("(max-width: 760px)").matches;
 
@@ -221,7 +224,7 @@
         // Text replacements
         document.querySelectorAll("[data-i18n]").forEach(function(el){
           var key = el.getAttribute("data-i18n");
-          if(pack[key]) el.textContent = pack[key];
+          if(pack[key]) opmaakTekst(el, pack[key]);
         });
 
         // Toggle button state
