@@ -72,13 +72,15 @@ html[data-theme="auto"]{
 
 :root{
   /* je naam / paginatitel linksboven */
-  --font-name: "Marcellus", Georgia, serif;
+  --font-name: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* knoppen: home, contact, nl/en */
+  --font-nav: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   /* kopjes in de blokken en grote titels: schuin, letters dicht op elkaar */
   --font-head: "Instrument Serif", Georgia, "Times New Roman", serif;
   /* lopende tekst */
   --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --weight-body: 300;
-  /* kleine tekst: beschrijvingen, labels, tags, knoppen */
+  /* kleine tekst: beschrijvingen, labels, tags */
   --font-meta: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --weight-meta: 300;
 }
@@ -122,8 +124,8 @@ header{
   background: transparent;
   border: 1px solid transparent;
   padding: 6px 8px;
-  font-family: var(--font-meta);
-  font-weight: var(--weight-meta);
+  font-family: var(--font-nav);
+  font-weight: 400;
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -142,9 +144,10 @@ header{
 
 .name{
   font-family:var(--font-name);
-  font-weight: 400;
-  line-height: 1.2;
-  font-size: clamp(29px, 3.6vw, 36px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-size: clamp(24px, 3vw, 32px);
 }
 
 .name a{
@@ -236,7 +239,7 @@ header{
   text-indent: -0.6em; /* past het niet op één regel, dan springt de rest in */
 }
 .titel-delen .bij{
-  margin: 0 0.25em;
+  margin: 0 0.1em;
   color: var(--muted);
 }
 
@@ -291,8 +294,8 @@ footer{
 .pill{
   border: 1.5px solid var(--line);
   padding: 10px 14px;
-  font-family: var(--font-meta);
-  font-weight: var(--weight-meta);
+  font-family: var(--font-nav);
+  font-weight: 400;
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -958,8 +961,8 @@ button.tag.tag-btn:hover{
   padding: 10px 14px;
   background: transparent;
   color: var(--fg);
-  font-family: var(--font-meta);
-  font-weight: var(--weight-meta);
+  font-family: var(--font-nav);
+  font-weight: 400;
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
