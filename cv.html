@@ -19,7 +19,7 @@
   <!-- fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
 
   <style>
 
@@ -31,15 +31,17 @@
 
     .cv-title{
       font-family: var(--font-head);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-size: 18px;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      font-size: 28px;
       margin-bottom: 6px;
     }
 
     .cv-sub{
-      font-family: var(--font-mono);
+      font-family: var(--font-meta);
+      font-weight: var(--weight-meta);
       color: var(--muted);
       font-size: 12px;
       letter-spacing: 0.04em;
@@ -82,14 +84,16 @@
     }
     .cv-role{
       font-family: var(--font-head);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      font-size: 14px;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      font-size: 21px;
       margin: 0;
     }
     .cv-dates{
-      font-family: var(--font-mono);
+      font-family: var(--font-meta);
+      font-weight: var(--weight-meta);
       color: var(--muted);
       font-size: 12px;
       letter-spacing: 0.04em;
@@ -98,7 +102,8 @@
       white-space: nowrap;
     }
     .cv-org{
-      font-family: var(--font-mono);
+      font-family: var(--font-meta);
+      font-weight: var(--weight-meta);
       color: var(--muted);
       font-size: 12px;
       letter-spacing: 0.02em;
@@ -117,7 +122,8 @@
       border: 1px solid var(--softline);
       padding: 8px 10px;
       border-radius: 999px;
-      font-family: var(--font-mono);
+      font-family: var(--font-meta);
+      font-weight: var(--weight-meta);
       font-size: 12px;
       color: var(--muted);
       letter-spacing: 0.02em;
@@ -139,7 +145,8 @@
       border-top: 0;
     }
     .contact-k{
-      font-family: var(--font-mono);
+      font-family: var(--font-meta);
+      font-weight: var(--weight-meta);
       color: var(--muted);
       font-size: 12px;
       letter-spacing: 0.06em;
@@ -154,7 +161,8 @@
       word-break: break-word;
     }
     .social-link{
-      font-family: var(--font-mono);
+      font-family: var(--font-meta);
+      font-weight: var(--weight-meta);
       font-size: 12px;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -190,7 +198,7 @@
       </div>
 
       <div class="name">
-        <a href="home.html">HOME</a>
+        <a href="home.html">Home</a>
       </div>
 
       <div class="rule"></div>
@@ -202,7 +210,7 @@
         <!-- linkerkolom -->
         <div class="card cvblock tilt-1">
           <div>
-            <div class="cv-title" data-i18n="profile_title">PROFIEL</div>
+            <div class="cv-title" data-i18n="profile_title">Profiel</div>
             <div class="cv-sub" data-i18n="profile_sub">korte intro</div>
             <p class="cv-text" data-i18n="profile_text">
               Sociaal actieve chef, data scientist en muziekfanaat. Ik ben flexibel, creatief, stress-bestendig, toegewijd en wordt graag uitgedaagd.
@@ -213,7 +221,7 @@
         <div class="card cvblock tilt-2">
           <div>
             <div class="cv-item" style="margin-top:14px;">
-              <div class="cv-title" data-i18n="experience_title">ERVARING</div>
+              <div class="cv-title" data-i18n="experience_title">Ervaring</div>
               <div class="cv-sub" data-i18n="experience_sub">rollen en projecten</div>
 
               <div class="cv-item">
@@ -291,7 +299,7 @@
          <div class="card cvblock tilt-3">
           <div>
             <div class="cv-item" style="margin-top:14px;">
-              <div class="cv-title" data-i18n="skills_title">SKILLS</div>
+              <div class="cv-title" data-i18n="skills_title">Skills</div>
               <div class="cv-sub" data-i18n="skills_sub">korte lijst</div>
               <div class="pill-row">
                 <span class="tag" data-i18n="skill1">planning & organisatie</span>
@@ -306,7 +314,7 @@
         <div class="card cvblock tilt-1">
           <div>
             <div class="cv-item" style="margin-top:14px;">
-              <div class="cv-title" data-i18n="interests_title">INTERESSES</div>
+              <div class="cv-title" data-i18n="interests_title">Interesses</div>
               <div class="cv-sub" data-i18n="interests_sub">waar ik van aan ga</div>
               <div class="pill-row" id="interestsPills">
                 <span class="tag" data-i18n="int1">bakken en koken</span>
@@ -323,7 +331,7 @@
         <!-- EDUCATION -->
         <div class="card cvblock tilt-2">
           <div>
-            <div class="cv-title" data-i18n="edu_title">EDUCATIE</div>
+            <div class="cv-title" data-i18n="edu_title">Educatie</div>
             <div class="cv-sub" data-i18n="edu_sub">opleidingen</div>
 
             <div class="cv-item">
@@ -380,14 +388,14 @@
     (function(){
       var dict = {
         nl: {
-          name: "YA'GEL SCHOONDERBEEK",
+          name: "Ya'gel Schoonderbeek",
           page_title: "CV",
 
-          profile_title: "PROFIEL",
+          profile_title: "Profiel",
           profile_sub: "korte intro",
           profile_text: "Sociaal actieve chef, data scientist en muziekfanaat. Ik ben flexibel, creatief, stress-bestendig, toegewijd en wordt graag uitgedaagd.",
 
-          experience_title: "ERVARING",
+          experience_title: "Ervaring",
           experience_sub: "rollen en projecten",
 
           exp1_role: "Vrijwilligerschef",
@@ -421,7 +429,7 @@
           exp6_org: "Deloitte, Amsterdam.",
           exp6_text: "Aandeel in projecten van cyber risk quantification.",
 
-          edu_title: "EDUCATIE",
+          edu_title: "Educatie",
           edu_sub: "opleidingen",
           edu1_role: "Computational Science, MSc.",
           edu1_dates: "2019 – 2021",
@@ -459,14 +467,14 @@
         },
 
         en: {
-          name: "YA'GEL SCHOONDERBEEK",
+          name: "Ya'gel Schoonderbeek",
           page_title: "CV",
 
-          profile_title: "PROFILE",
+          profile_title: "Profile",
           profile_sub: "short intro",
           profile_text: "Socially active chef, music head and data scientist. I am sharp-minded, flexible, stress-resistant, dedicated and keen to be challenged.",
 
-          experience_title: "EXPERIENCE",
+          experience_title: "Experience",
           experience_sub: "roles & projects",
 
           exp1_role: "Volunteer chef",
@@ -499,7 +507,7 @@
           exp6_org: "Deloitte, Amsterdam.",
           exp6_text: "Contributed to projects in cyber risk quantification.",
 
-          edu_title: "EDUCATION",
+          edu_title: "Education",
           edu_sub: "programmes",
 
           edu1_role: "MSc. Computational Science",
@@ -517,7 +525,7 @@
           edu3_org: "University of Amsterdam",
           edu3_text: "Completed first year of two year programme. Track: GRAPPA, GPA: 8.7",
 
-          sidebar_title: "DETAILS",
+          sidebar_title: "Details",
           sidebar_sub: "contact, skills, interests",
 
           skills_title: "Skills",
